@@ -1,6 +1,6 @@
 # [D0-H0]: Knowledge Document Markdown Convention
 
-## [D0-H1]: Coordinate Syntax
+## [D0-H1]: Document Element and ID Tag Format
 
 ### [D0-H1.1]: Section Hierarchy
 - Format:
