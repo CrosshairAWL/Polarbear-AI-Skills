@@ -1,0 +1,43 @@
+# [D0-H0]: Knowledge Document Markdown Convention
+
+## [D0-H1]: Coordinate Syntax
+
+### [D0-H1.1]: Section Hierarchy
+- Format:
+  - H1: `# [D#-H0]: <Knowledge Document Title>`
+  - H2: `## [D#-H#]: <Section Title>`
+  - H3: `### [D#-H#.#]: <Title>`
+  - H4: `#### [D#-H#.#.#]: <Title>`
+- Content under `[D#-H#]` prior to any `[D#-H#.#]` is designated `[D#-H#.0]`.
+
+### [D0-H1.2]: Procedural Steps (Sequential)
+- Format:
+  `[H<level>-S<ID>]: <Context>`
+  1. Step 1.
+  2. Step 2, etc.
+
+### [D0-H1.3]: Unordered Points (Non-Procedural)
+- Format:
+  `[H<level>-P<ID>]: <Context>`
+  - Point 1.
+  - Point 2, etc.
+
+### [D0-H1.4]: Tables
+- Format:
+  `[H<level>-T<ID>]: <Table Name>`
+  | Header 1 | Header 2 |
+  | :--- | :--- |
+  | Value 1 | Value 2 |
+
+### [D0-H1.5]: Code Blocks
+- Format:
+  `[H<level>-C<ID>]: [<language>] <Context>`
+  ```<language>
+  # code here
+
+## [D0-H2]: Formatting Constraints
+- Value markers: Use literal [TBD] for unconfirmed parameters.
+- Exclusions: Binary data, image, and emojis embeddings are excluded.
+
+## [D0-H3]: Glossary & Context
+- Nothing for now. 
