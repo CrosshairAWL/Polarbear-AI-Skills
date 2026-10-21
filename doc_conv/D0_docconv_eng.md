@@ -20,7 +20,9 @@
 - Format:
   `[H<level>-P<ID>]: <Context>`
   - Point 1.
-  - Point 2, etc.
+  - Point 2, or;
+  - Key 1: Point.
+  - Key 2: Point, etc.
 
 ### [D0-H1.4]: Tables
 - Format:
@@ -34,10 +36,11 @@
   `[H<level>-C<ID>]: [<language>] <Context>`
   ```<language>
   # code here
+  ```
 
 ## [D0-H2]: Formatting Constraints
-- Value markers: Use literal [TBD] for unconfirmed parameters.
-- Exclusions: Binary data, image, and emojis embeddings are excluded.
+- Value markers: Use literal `[TBD]` for unconfirmed parameters.
+- Exclusions: Binary data, images, and emojis are strictly excluded.
 
 ## [D0-H3]: Glossary & Context
-- Nothing for now. 
+- (Optional: Define domain-specific glossaries and contexts here).
