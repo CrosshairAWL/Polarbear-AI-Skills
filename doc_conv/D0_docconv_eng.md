@@ -6,8 +6,8 @@
 - Format:
   - H1: `# [D#-H0]: <Knowledge Document Title>`
   - H2: `## [D#-H#]: <Section Title>`
-  - H3: `### [D#-H#.#]: <Title>`
-  - H4: `#### [D#-H#.#.#]: <Title>`
+  - H3: `### [D#-H#.#]: <Subsection Title>`
+  - H4: `#### [D#-H#.#.#]: <Sub-subsection Title>`
 - Content under `[D#-H#]` prior to any `[D#-H#.#]` is designated `[D#-H#.0]`.
 
 ### [D0-H1.2]: Procedural Steps (Sequential)
