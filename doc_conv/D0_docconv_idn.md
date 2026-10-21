@@ -28,7 +28,7 @@
 - Format:
   `[H<level>-T<ID>]: <Nama Tabel>`
   | Header 1 | Header 2, dst | 
-  | :--- | :--- | :--- |
+  | :--- | :--- |
   | Baris 1A | Baris 1B, dst | 
   | Baris 2A | Baris 2B, dst | 
   | dst | dst |
