@@ -1,6 +1,6 @@
 # [D0-H0]: Konvensi Markdown Dokumen Knowledge
 
-## [D0-H1]: Format Elemen Dokumen dan ID Tag 
+## [D0-H1]: Format Elemen Dokumen dan ID Tag-nya 
 
 ### [D0-H1.1]: Hierarki Bagian
 - Format:
