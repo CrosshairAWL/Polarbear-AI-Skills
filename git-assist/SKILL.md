@@ -15,7 +15,7 @@ Inspect first, verify identity and remote target, and **never run any state-chan
 
 1. **Inspect read-only first**:
    * Run `git status`, `git diff --stat`, `git branch -vv`, `git remote -v`, and `git config user.name` / `git config user.email` (plus `git log -n 10 --oneline` when committing to match existing scope conventions).
-   * Default/office identity is `Wilson Lisan <wilson.lisan@efisonlt.com>` with fallback HTTPS username `wilson.lisan`. If unset—or mismatched on an office repo—propose setting `user.name`/`user.email` (or `credential.<url>.username` / `-c credential.username=wilson.lisan` for HTTPS) in the confirmation step; never overwrite an existing personal config without asking.
+   * Default/office identity is `Wilson Lisan <wilson.lisan@efisonlt.com>` (legacy HTTPS user: `wilson.lisan`). If `user.name`/`user.email` is unset—or mismatched on an office repo—propose setting it in the confirmation step; never overwrite an existing personal config without asking.
    * When pruning or cleaning branches, list exact stale/merged refs first (`git branch --merged`, `git remote prune <remote> --dry-run`).
    * Flag potential secrets (`.env`, keys, tokens, credentials) or unexpected personal vs. office remote/email mismatches immediately.
    * **Clarify when ambiguous**: Outside known shorthands (`"add"`, `"update"`, `"commit"`, `"save"`), if intent, target branch, or files are unclear, stop after inspection and ask what the user means—laying out the concrete options with a clear recommendation instead of guessing.
@@ -30,4 +30,4 @@ Inspect first, verify identity and remote target, and **never run any state-chan
      * **Scope**: exact files to stage, branches/refs to create/delete/prune, and proposed commit message(s)
      * **Exact commands** to execute
    * **Admin & destructive warnings**: Explicitly warn and highlight impact when proposing direct pushes to `main`/`master`/shared branches, remote deletions (`push --delete`), `branch -D`, `rebase`, `reset --hard`, `clean -fd`, `--force` / `--force-with-lease`, or `git prune` / `gc --prune=now`.
-4. **Execute & verify**: Run only the approved commands, then confirm the resulting `git status` / branch state cleanly. For HTTPS pushes, never ask for or pass passwords in chat—let the OS/IDE credential prompt handle password entry; if `git push` stalls on terminal password input or fails auth, stop it and print the exact `git push` command for the user to run in their terminal.
+4. **Execute & verify**: Run only approved commands, then confirm the resulting `git status` / branch state. Run network commands non-interactively (`GIT_TERMINAL_PROMPT=0` and `GIT_SSH_COMMAND="ssh -o BatchMode=yes"`): never ask for passwords/passphrases in chat; if auth, passphrase, or host-key input is needed, stop immediately and print the exact command for the user to run in their terminal.
