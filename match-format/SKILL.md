@@ -12,11 +12,11 @@ Infer the author's exact style from existing code and make every edit look like 
 
 ## Steps
 
-1. **Sample existing code first**: Read the target file and 1–3 sibling files/scripts in the project (or recent `git log -p` if the file is new or sparse).
+1. **Sample existing code first**: Read the target file and 1–3 sibling files/scripts (or recent `git log -p` if new or sparse). If styles conflict, prioritize target file > sibling files > `git log -p`.
 2. **Match observed conventions**:
    * **Comments**: marker spacing, casing/punctuation, inline vs above-line placement, section dividers, and density.
    * **Naming**: casing, abbreviation habits, and prefixes/suffixes for variables, functions, and constants.
    * **Vertical rhythm & layout**: blank-line separation (top-level and inside blocks), indentation, quote style, and line wrapping.
    * **Idioms**: import grouping, type annotations, error handling, and helper granularity.
 3. **Keep edits minimal**: Write new lines directly in the inferred style. Never reformat untouched code or add boilerplate comments/docstrings the author omits.
-4. **Verify the diff**: Compare edited lines side-by-side with surrounding code to confirm comments, naming, spacing, and structure blend seamlessly.
+4. **Verify the diff**: Compare edited lines against surrounding code to confirm they blend seamlessly.
