@@ -1,60 +1,42 @@
-# Contributing Guide
+# Default Commit Message Rules
 
-To keep our history clean, we follow the following commit message convention.
+Fallback convention when a repository defines no commit rules of its own (Conventional Commits).
 
-## Commit Message Guidelines
+## Format
 
-We follow the **Conventional Commits** specification:
-
-### Format
-
-Each commit message consists of a **header**, a **body** and a **footer**. The header has a special format that includes a **type**, a **scope** and a **subject**:
-
-```
+```text
 <type>(<scope>): <subject>
-<BLANK LINE>
+
 <body>
-<BLANK LINE>
+
 <footer>
 ```
 
-The **header** is mandatory and the **scope** of the header is optional.
+- **Header** (required): lowercase `<type>`, optional `(<scope>)`, imperative `<subject>` with no trailing period. Add `!` before `:` for breaking changes.
+- **Body / Footer** (optional): separated by a blank line; use `BREAKING CHANGE: <summary>` in the footer when applicable.
 
-### Types
+## Types
 
-Must be one of the following:
+| Type | Use for |
+|---|---|
+| `feat` | New feature |
+| `fix` | Bug fix |
+| `docs` | Documentation only |
+| `style` | Formatting, whitespace, non-functional style |
+| `refactor` | Code restructure without behavior change |
+| `perf` | Performance improvement |
+| `test` | Adding or updating tests |
+| `build` | Build system or external dependencies |
+| `ci` | CI/CD workflows and scripts |
+| `chore` | Maintenance outside source/tests |
 
-- **feat**: A new feature
-- **fix**: A bug fix
-- **docs**: Documentation only changes
-- **style**: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)
-- **refactor**: A code change that neither fixes a bug nor adds a feature
-- **perf**: A code change that improves performance
-- **test**: Adding missing tests or correcting existing tests
-- **build**: Changes that affect the build system or external dependencies (example scopes: gulp, broccoli, npm)
-- **ci**: Changes to our CI configuration files and scripts (example scopes: Travis, Circle, BrowserStack, SauceLabs)
-- **chore**: Other changes that don't modify src or test files
+## Examples
 
-### Examples
+```text
+feat(auth): add token refresh endpoint
+fix(parser): handle empty input without panicking
+docs: clarify installation prerequisites
+feat(api)!: remove legacy v1 routes
 
-**Feature**
-```
-feat(mod): add del user's modules
-```
-
-**Bug Fix**
-```
-fix(unload): resolve ml purge problems
-```
-
-**Documentation**
-```
-docs: update README for newer changelogs
-```
-
-**Breaking Change**
-```
-feat(pycl)!: use OMP as cpu limit
-
-BREAKING CHANGE: replaced OMP with systemd-run
+BREAKING CHANGE: drop `/v1/*` endpoints in favor of `/v2/*`
 ```
