@@ -16,7 +16,8 @@ Maintain `HANDOFF.md` at the repo/workspace root (or user-specified path) as a *
    * **Touched**: Overwrite in-place with current state.
    * **Untouched**: Preserve verbatim; if Git history suggests one is done, ask before removing.
    * **New**: Add a section.
-   * **Finished**: Delete the section (fold any cross-track constraint into the affected track in 1 line first). If none remain, ask before deleting `HANDOFF.md`.
+   * **Finished**: Delete the section (fold any cross-track constraint into the affected track in 1 line first).
+   * **No active WIP**: Ask before deleting an existing `HANDOFF.md`; otherwise do not create one and report nothing to hand off.
 3. **Write**: Never include secrets/tokens. Omit empty fields; use:
 
 ```markdown
