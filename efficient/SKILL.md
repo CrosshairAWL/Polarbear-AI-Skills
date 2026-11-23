@@ -12,11 +12,11 @@ Length is fine when substance requires depth; **bloat is not**. Every line must 
 
 ## Rules
 
-1. **Cut filler and obvious basics**: Omit generic intros, restatements, and background readers already know. State rules, defaults, and exceptions directly.
+1. **Cut filler and known basics**: Omit generic intros, restatements, textbook glossaries, and obvious command/example lists readers already know. Keep only non-obvious rules, checklists, preferences, and edge cases.
 2. **Structure for fast scanning**: Prefer short headings, numbered steps, tight bullets, and compact tables over narrative paragraphs.
 3. **Be unambiguous**: Use plain phrasing and explicit conditions. Add brief examples only where a rule could be misread.
 4. **Separate core from bulk**: Keep entrypoints (`SKILL.md`, `README.md`) lean; move bulky specs, templates, or references into linked files.
-5. **Preserve existing style when editing**: Match the document's layout and tone unless asked to restructure.
+5. **Match scope when editing**: Keep existing layout and tone for targeted edits; restructure, merge, or drop redundant sections/files when asked to tighten, audit, or rewrite.
 6. **Final trim pass**: Merge overlapping points and cut redundant words without dropping required detail.
 
 ## `SKILL.md`
