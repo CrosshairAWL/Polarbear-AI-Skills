@@ -19,16 +19,18 @@ Run a pre-flight weight check on skills and docs **without loading target files 
 
 1. **Run the counter**:
    * Skill + extra docs: `python3 <skill-dir>/scripts/count_tokens.py <skill-or-file>...`
+   * **Full insight** (when user asks for *full insight*, deep breakdown, hotspots, density, or tokenizer comparison): add `--full` (enables Markdown `##` section hotspots + BPE `chars/token` density & `o200k_base` vs `cl100k_base` comparison when `tiktoken` is active).
    * Follow relative Markdown links: add `--follow-links`
    * Audit all skills in a repo: `python3 <skill-dir>/scripts/count_tokens.py --all-skills [dir]`
-   * Optional flags: `--encoding cl100k_base` (default `o200k_base`), `--budget <N>`, `--json`
+   * Optional flags: `--encoding cl100k_base` (default `o200k_base`), `--compare`, `--budget <N>`, `--json`
 2. **Present a plain-English Pre-flight Report**:
-   * **Verdict**: State the script's rating (`LIGHT` / `MODERATE` / `HEAVY` / `VERY_HEAVY`), raw vs. ~10% read-overhead total, and context-window share. Note if fallback heuristic ran instead of `tiktoken`.
+   * **Verdict**: State the script's rating (`LIGHT` / `MODERATE` / `HEAVY` / `VERY_HEAVY`), raw vs. ~10% read-overhead total, context-window share, and whether `tiktoken` (exact BPE) or fallback heuristic ran.
    * **When tokens are paid** (only include sections that apply):
      * *Always-on*: skill frontmatter sent every turn.
      * *Per-trigger*: `SKILL.md` body loaded when invoked.
      * *On-demand / extra docs*: bundled references, linked files, and extra docs A/B/C.
      * *Scripts*: remind user executable scripts cost 0 tokens when run (only counted if read).
+   * **Deep insights** (when present in output): highlight the heaviest Markdown `##` sections to split/trim, call out low `chars/token` density (`TOKEN_DENSE_FILE`), and note large `o200k_base` vs `cl100k_base` gaps (`ENCODING_DIVERGENCE`).
    * **Actionable guidance**: Translate only triggered `Diagnostics` flags into concrete next steps (skip rules that passed). For bloated docs/skills, suggest trimming with `/efficient`.
 3. **Edge cases**:
    * Missing path (exit 1): report missing path and ask for corrected location.
