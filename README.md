@@ -8,7 +8,7 @@ Collection of AI skills, rules, and knowledge MDs for PolarBear's various usage.
 | --- | --- |
 | [`ask`](skills/ask/SKILL.md) | Answer questions read-only; never edits files or runs commands. |
 | [`efficient`](skills/efficient/SKILL.md) | Write, review, or tighten non-code docs (`SKILL.md`, `README.md`, rules, guides) for clarity and minimal bloat. |
-| [`git-assist`](skills/git-assist/SKILL.md) | Inspect Git repos read-only and output copy-pasteable commands, commit messages, and branch names per repo conventions. |
+| [`git-assist`](skills/git-assist/SKILL.md) | Guide Git workflows and output copy-pasteable commands, commit messages, and branch names from user-supplied context; never runs Git commands. |
 | [`handoff`](skills/handoff/SKILL.md) | Create, update, or resume a current-state `HANDOFF.md` snapshot for multi-track WIP across sessions or machines. |
 | [`match-format`](skills/match-format/SKILL.md) | Edit or add code/scripts matching the author's inferred formatting, naming, comments, and spacing without reformatting untouched code. |
 | [`one-by-one`](skills/one-by-one/SKILL.md) | Execute or explain multi-step tasks strictly one step per turn, stopping after each for the user's next order. |
