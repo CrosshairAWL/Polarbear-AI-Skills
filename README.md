@@ -6,6 +6,7 @@ Collection of AI skills, rules, and knowledge MDs for PolarBear's various usage.
 
 | Skill | Purpose |
 | --- | --- |
+| [`agy-support`](skills/agy-support/SKILL.md) | Configure, troubleshoot, maintain, and design workflows, rules, or skills for Google Antigravity Hub and IDE across Fedora KDE and Windows 11. |
 | [`ask`](skills/ask/SKILL.md) | Answer questions read-only; never edits files or runs commands. |
 | [`efficient`](skills/efficient/SKILL.md) | Write, review, or tighten non-code docs (`SKILL.md`, `README.md`, rules, guides) for clarity and minimal bloat. |
 | [`git-assist`](skills/git-assist/SKILL.md) | Guide Git workflows and output copy-pasteable commands, commit messages, and branch names from user-supplied context; never runs Git commands. |
