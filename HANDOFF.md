@@ -27,17 +27,3 @@ Updated: 2026-11-24 | Branch: main
   2. Add a before/after diff mode (`--compare-git` or `--baseline`) to quantify exact tokens saved after trimming docs with `/efficient`.
   3. Consider auto-detecting a dedicated skills venv (e.g., `~/.local/share/ai-skills-venv`) and rough PDF/image token estimates if needed in daily use.
 - **Files**: `token-check/SKILL.md`, `token-check/scripts/count_tokens.py`, `README.md`, `sync-skills.sh`
-
-## ALELEON Submit Script Template (`ale-sst`)
-- **State**: Early WIP (`b4adf75`) — requirements and cluster notes are being drafted in `ale-sst/ale-sstemp-req.md` for a skill that builds effective Slurm Submit Script Templates (SST) for HPC Computation Software (CS) installed by the ALELEON (ALE) installation team (TI).
-- **Decisions**:
-  - **First-order optimization**: Target 85–95% hardware efficiency with minimal, readable, portable SSTs across any valid `#SBATCH` allocation (zero oversubscription, utilize all allocated logical CPUs/SMT threads; avoid fragile hero-run pinning or manual UCX/OMPI flags unless proven necessary).
-  - **4-phase workflow**: (1) Ask TI for the CS install log → (2) find/generate a small benchmark input (5–10 min; ~8–16 CPUs / 32G RAM on CN CPU, or 4 CPUs / 16G RAM / 1 GPU on CN GPU) → (3) run sanity & benchmark tests (CN CPU directly; CN GPU preferred, with IN GPU `tilla001` VM fallback for single-GPU/functional checks, noting its `ThreadsPerCore=1` and 1-GPU caveat) → (4) write the SST.
-  - **Clean-room & `srun` conventions** (Slurm 25.05.7, `MpiDefault=pmix`, `task/cgroup,task/affinity`): begin SSTs with `ulimit -s unlimited` (+ `ulimit -l unlimited` for GPU/MPI), `ml purge` (+ `pyl unload` for Python CS), and explicit CS-specific thread vars; use bare `srun` for pure MPI and defensive `--cpus-per-task=${SLURM_CPUS_PER_TASK}` for hybrid.
-  - **Planned modular docs**: Draft anticipates splitting heavy details into companion docs (e.g., `docs/input_workflow.md` for install-log parsing / Ask-on-Gap rules and `docs/launcher_matrix.md` for OpenMPI vs. non-MPI templates).
-- **Blockers**: Waiting on user to finish `ale-sst/ale-sstemp-req.md` — pending sections/placeholders include full node list & RAM ceilings, ALE software/config specs, partition names, GPU GRES & memory `#SBATCH` conventions, multi-node network notes, and remaining workflow/launcher rules.
-- **Next**:
-  1. User finishes filling out `ale-sst/ale-sstemp-req.md`.
-  2. Review finalized requirements together, then design and author `ale-sst/SKILL.md` (and any companion docs, keeping context lean via `efficient/SKILL.md`).
-  3. Add `ale-sst` to `README.md` and sync via `./sync-skills.sh`.
-- **Files**: `ale-sst/ale-sstemp-req.md`, `README.md`, `sync-skills.sh`
