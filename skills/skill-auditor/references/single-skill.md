@@ -4,7 +4,7 @@ Actionable pass/fail rubric for **Single-Skill Mode** (and per-skill deep dives 
 
 ## 1. Triggers & Frontmatter (Stage 2)
 
-- [ ] **Valid YAML `name`**: Present, 1–64 chars, lowercase `a-z`/`0-9`/single `-`, matching parent directory. *(Fail: Blocker)*
+- [ ] **Valid YAML `name`**: Present, 1–64 chars, lowercase `a-z`/`0-9`/single `-`, matching parent directory (for saved skills). *(Fail: Blocker)*
 - [ ] **Positive trigger precision**: `description` states **what** the skill does and **when** to invoke (natural user verbs, intents, file types), with core triggers front-loaded early (defer exact char targets to an active writing skill such as `efficient`, if present). *(Missing: Blocker | Under-specified/buried: Major)*
 - [ ] **No trigger black holes**: Phrasing cannot misfire on casual chat or unrelated prompts (e.g., *"when done"* firing on *"thanks"*). *(Fail: Blocker)*
 - [ ] **Negative boundaries**: Explicitly excludes adjacent tasks/skills (*"Not for..."*) whenever overlap risk exists. *(Missing with adjacent skill: Major | Active misfire/collision: Blocker)*
@@ -25,7 +25,7 @@ Actionable pass/fail rubric for **Single-Skill Mode** (and per-skill deep dives 
 
 - [ ] **Volatile facts grounded**: No unverified hardcoded environment specs, OS/tool versions, local paths, quotas, or dynamic limits unless declared static constants; otherwise defers to user input or a source-of-truth skill. *(Breakage/hallucination risk: Blocker | Stale-prone: Major)*
 - [ ] **Anti-hallucination fallbacks**: Every required output/template field specifies fallback behavior when context is missing (omit, ask, or mark `UNKNOWN`). *(Fail: Blocker)*
-- [ ] **Secret & privacy hygiene**: Never instructs reading `.env*`, credentials, tokens, or private keys; flags exposed secrets or sensitive identifiers. *(Fail: Blocker)*
+- [ ] **Secret & privacy hygiene**: Never instructs reading `.env*`, credentials, tokens, or private keys, and contains no exposed secrets or sensitive identifiers. *(Fail: Blocker)*
 
 ## 5. Scope Isolation (Stage 3)
 

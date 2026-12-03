@@ -24,7 +24,7 @@ skill-auditor/
 
 - **Self-contained `SKILL.md` runtime**: Keeping pipeline flow, verdict rules, output schema, and guardrails in one file avoids an extra mandatory read on every audit and eliminates contract drift between `SKILL.md` and `references/`.
 - **Mode-split checklists**: Separating `single-skill.md` and `ecosystem.md` keeps routine 1-skill audits lean while giving multi-skill audits their own rubric and Stage 4 stress-test scenarios.
-- **Dynamic dependency discovery**: Discovering and loading referenced parent skills or rules read-only at intake keeps `skill-auditor` portable across repositories without copying volatile policies inline.
+- **Dynamic dependency discovery**: Discovering and loading referenced parent skills or rules read-only at intake keeps `skill-auditor`'s core rules repo-agnostic without copying volatile policies inline (only `SKILL.md` negative boundaries reference local sibling skills).
 - **Two-turn diagnosis vs. edit**: Separating read-only reporting (Turn 1) from explicit ID-based application (Turn 2) prevents unsolicited rewrites; recommending fresh-session re-audits for same-session drafts mitigates author confirmation bias.
 - **Evidence & proportionality**: Requiring line/quote citations prevents stylistic inflation, while short-skill protection keeps compact single-purpose skills from being forced into unnecessary `references/` structures.
 

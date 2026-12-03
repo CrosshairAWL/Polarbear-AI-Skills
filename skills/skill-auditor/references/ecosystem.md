@@ -1,6 +1,6 @@
 # Ecosystem Audit Checklist
 
-Actionable pass/fail rubric for **Ecosystem Mode** (auditing 2+ skills together, or auditing a skill against a repository/core rule set). Load `references/single-skill.md` as well when deep-diving individual skill defects.
+Actionable pass/fail rubric for **Ecosystem Mode** (auditing 2+ skills together). Also load `references/single-skill.md` only when the user requests per-skill audits alongside cross-skill checks.
 
 ## 1. Trigger Collisions (Stage 2)
 
@@ -8,7 +8,7 @@ Actionable pass/fail rubric for **Ecosystem Mode** (auditing 2+ skills together,
 - [ ] **Symmetric negative boundaries**: Adjacent skills (e.g., *audit* vs. *rewrite*, *measure* vs. *edit*) both declare explicit exclusions pointing to the right sibling. *(One-sided/missing: Major)*
 - [ ] **No umbrella dominance**: No broad catch-all skill swallows narrower specialist triggers. *(Fail: Blocker)*
 
-When 3+ skills are audited or any collision is found, include a compact **Trigger Collision Matrix** inside `### Findings`:
+Whenever any collision is found, include a compact **Trigger Collision Matrix** inside `### Findings` (if 3+ skills are audited with zero collisions, add a one-line `Collisions: None detected.` note instead of an empty table):
 
 ```markdown
 | Skill Pair | Competing Intent | Severity | Boundary Fix |
