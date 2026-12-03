@@ -17,7 +17,6 @@ Load on demand instead of duplicating checklists here:
 
 - `references/single-skill.md` — Checklist for auditing 1 skill (Single-Skill Mode).
 - `references/ecosystem.md` — Checklist for auditing 2+ skills together (Ecosystem Mode).
-- `references/audit-baseline.md` — Optional architectural rationale and invocation examples (not required for routine audits).
 
 ## 4-Stage Audit Pipeline
 

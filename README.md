@@ -13,6 +13,7 @@ Collection of AI skills, rules, and knowledge MDs for PolarBear's various usage.
 | [`handoff`](skills/handoff/SKILL.md) | Create, update, or resume a current-state `HANDOFF.md` snapshot for multi-track WIP across sessions or machines. |
 | [`match-format`](skills/match-format/SKILL.md) | Edit or add code/scripts matching the author's inferred formatting, naming, comments, and spacing without reformatting untouched code. |
 | [`one-by-one`](skills/one-by-one/SKILL.md) | Execute or explain multi-step tasks strictly one step per turn, stopping after each for the user's next order. |
+| [`skill-auditor`](skills/skill-auditor/SKILL.md) | Audit `SKILL.md` files or drafts for trigger defects, contradictions, bloat, and cross-skill conflicts ([Guide](docs/skill-auditor.md)). |
 | [`token-check`](skills/token-check/SKILL.md) | Run a pre-flight LLM token count and context-bloat diagnostic for skills, docs, or folders via `tiktoken` (with offline fallback) without loading target files into context. |
 
 ## Rules
@@ -30,7 +31,7 @@ Syncs `skills/*/SKILL.md` and `rules/*.md` to `~/.gemini/config/{skills,rules}` 
 | [`sync-sr.sh`](sync-sr.sh) | Linux / macOS (`rsync`) | `./sync-sr.sh` | `./sync-sr.sh --dry-run` | `--skills`, `--rules`, `[TARGET...]` |
 | [`sync-sr.ps1`](sync-sr.ps1) | Windows PowerShell (`robocopy`) | `.\sync-sr.ps1` | `.\sync-sr.ps1 -DryRun` | `-Skills`, `-Rules`, `[TARGET...]` |
 
-- Skips repo-only files (`README.md`, `obsolete-skills/`, `.git/`) and leaves unmanaged destination skills/rules untouched.
+- Skips repo-only files (`README.md`, `docs/`, `obsolete-skills/`, `.git/`) and leaves unmanaged destination skills/rules untouched.
 - Cleans up deleted/renamed files inside synced skill folders; removed skills or rules must be deleted manually at the destination.
 - Accepts bare target names (`git-assist`, `git-skill-policy`) or prefixed paths (`skills/<name>`, `rules/<file>`). Run `--help` / `-Help` for full usage.
 
