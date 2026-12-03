@@ -5,7 +5,7 @@ Actionable pass/fail rubric for **Single-Skill Mode** (and per-skill deep dives 
 ## 1. Triggers & Frontmatter (Stage 2)
 
 - [ ] **Valid YAML `name`**: Present, 1–64 chars, lowercase `a-z`/`0-9`/single `-`, matching parent directory. *(Fail: Blocker)*
-- [ ] **Positive trigger precision**: `description` states **what** the skill does and **when** to invoke (natural user verbs, intents, file types), front-loaded in the first ~250 chars. *(Missing: Blocker | Under-specified/buried: Major)*
+- [ ] **Positive trigger precision**: `description` states **what** the skill does and **when** to invoke (natural user verbs, intents, file types), with core triggers front-loaded early (defer exact char targets to an active writing skill such as `efficient`, if present). *(Missing: Blocker | Under-specified/buried: Major)*
 - [ ] **No trigger black holes**: Phrasing cannot misfire on casual chat or unrelated prompts (e.g., *"when done"* firing on *"thanks"*). *(Fail: Blocker)*
 - [ ] **Negative boundaries**: Explicitly excludes adjacent tasks/skills (*"Not for..."*) whenever overlap risk exists. *(Missing with adjacent skill: Major | Active misfire/collision: Blocker)*
 
@@ -17,9 +17,9 @@ Actionable pass/fail rubric for **Single-Skill Mode** (and per-skill deep dives 
 
 ## 3. Modularity & Token Bloat (Stage 3)
 
-- [ ] **Lean entrypoint**: `SKILL.md` focuses on workflow and rules (well under ~500 lines); heavy rubrics, static tables, long templates, or multi-example blocks live in `references/` or `scripts/` one level deep. *(Fail: Major)*
+- [ ] **Lean entrypoint**: `SKILL.md` stays a concise entrypoint focused on workflow and rules (defer exact line targets to `efficient`, if active); heavy rubrics, static tables, long templates, or multi-example blocks live in `references/` or `scripts/` one level deep. *(Fail: Major)*
 - [ ] **No duplicate or textbook bloat**: Body does not duplicate checklists already in `references/` or explain generic basics the model already knows. *(Severe: Major | Light: Minor)*
-- [ ] **Reference & link hygiene**: Every linked `references/` or `scripts/` path exists (for saved skills), and reference files over ~100 lines include a brief top TOC. *(Broken path: Major | Missing TOC: Minor)*
+- [ ] **Reference & link hygiene**: Every linked `references/` or `scripts/` path exists (for saved skills), and lengthy reference files include a brief top TOC (defer line heuristics to `efficient`, if active). *(Broken path: Major | Missing TOC: Minor)*
 
 ## 4. Volatile-Data Grounding & Safety (Stage 3)
 
@@ -42,7 +42,7 @@ Actionable pass/fail rubric for **Single-Skill Mode** (and per-skill deep dives 
 Apply only when Stage 1 discovers upstream references or when the target touches Git workflows:
 
 - [ ] **Referenced-context alignment**: Does not contradict upstream core/parent skills or rules, and avoids copy-pasting centralized definitions. *(Contradicts guardrail: Blocker | Duplication: Major)*
-- [ ] **Git-skill policy** *(Git-related skills only — commits, diffs, PRs, changelogs, handoffs)*: Enforces explicit ban on `git` CLI and `.git/` reads, defines minimal user-pasted input commands, provides a zero-Git fallback, outputs copy-paste text/commands only (never stages/commits/pushes), and flags secrets/sensitive identifiers. *(Fail: Blocker)*
+- [ ] **Git-skill policy** *(Git-related skills only — commits, diffs, PRs, changelogs, handoffs)*: Verify full compliance with any active upstream Git-skill policy (e.g., `rules/git-skill-policy.md`, loaded read-only in Stage 1); if none is active, enforce `SKILL.md` Guardrail #2 (no `git` CLI or `.git/` reads, secret hygiene) and confirm safe manual-approval boundaries. *(Fail: Blocker)*
 
 ## 8. Dry-Run Stress-Test Checks (Stage 4)
 
