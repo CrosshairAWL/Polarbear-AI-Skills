@@ -22,7 +22,7 @@ Whenever any collision is found, include a compact **Trigger Collision Matrix** 
 - [ ] **Single canonical owner**: Every shared definition has an unambiguous owner; dependent skills reference it read-only rather than restating it. *(Fail: Major)*
 - [ ] **Lean collective startup weight**: Repeated boilerplate across multiple YAML `description` fields does not inflate always-on token overhead unnecessarily. *(Heavy: Major | Light: Minor)*
 
-## 3. Orphaned & Broken Dependencies (Stage 1 & Stage 3)
+## 3. Orphaned & Broken Dependencies (Stage 3)
 
 - [ ] **No broken skill/rule/file links**: Every referenced parent skill, rule file, `references/*.md`, or `scripts/*` path exists at its stated location. *(Required dependency missing: Blocker | Auxiliary broken link: Major)*
 - [ ] **No orphaned bundled files**: Files inside a skill's `references/` or `scripts/` folders are actually referenced by `SKILL.md` (no dead weight left behind after renames/refactors). *(Confusing/large: Major | Small: Minor)*
