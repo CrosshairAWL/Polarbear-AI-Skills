@@ -1,16 +1,36 @@
 # Handoff
-Updated: 2026-12-03 | Branch: main (unverified)
+Updated: 2026-12-04 | Branch: main (unverified)
 
-## Skill Auditor & Repo-Wide Skill Audit
-- **State**: `skill-auditor` is patched and ready (`skills/skill-auditor/SKILL.md` 75 lines, `references/single-skill.md`, `references/ecosystem.md`), repo-only human guide created at `docs/skill-auditor.md`, and `README.md` updated. `skills/ask/SKILL.md` was audited (`FAIL` — 1 Blocker, 1 Major, 1 Minor; fixes not yet applied).
+## Repo-Wide Skill Audit
+- **State**: `skill-auditor` passed its cold Single-Skill audit (`PASS` — 0 Blockers, 0 Majors, 2 Minors), both Minors were applied in `skills/skill-auditor/SKILL.md` (95 lines), and the full log is saved at `audit-reports/skill-auditor_041226-2.md` (`Status: Patched — Pending Cold Re-Audit`). Ready to sync and audit the remaining 8 repo skills (`agy-support`, `ask`, `efficient`, `git-assist`, `handoff`, `match-format`, `one-by-one`, `token-check`).
 - **Decisions**:
-  - Kept explicit `(efficient)` and `(token-check)` sibling boundaries in `SKILL.md` (Option A) for strict specialist routing; deferred general code/README negative boundary to smoke testing.
-  - Moved human guide, glossary, and design rationale into repo-only `docs/skill-auditor.md` (0 agent tokens, skipped by sync scripts) and retired `skills/skill-auditor/references/audit-baseline.md`.
+  - Audit the 8 other skills in a fresh chat using `rules/git-skill-policy.md` and `skills/skill-auditor/SKILL.md` frontmatter as read-only reference context (excluding `skill-auditor` itself, `audit-reports/`, `skill-sketch.md`, and `~/.gemini/config/`).
+  - Keep earlier known items in mind during the audit: prior `skills/ask/SKILL.md` audit fixes are still unapplied, `skills/handoff/SKILL.md` still mentions `git status`/`git log` vs. `rules/git-skill-policy.md`, and `efficient`/`token-check` have one-sided `"auditing"`/`"audit"` wording vs. `skill-auditor`.
 - **Next**:
-  1. Run `git rm skills/skill-auditor/references/audit-baseline.md`, then sync with `./sync-sr.sh skill-auditor` (or `.\sync-sr.ps1 skill-auditor` on Windows).
-  2. In a fresh session, run `/skill-auditor` in Ecosystem Mode across all skills under `skills/` to align symmetric boundaries (`skill-auditor` / `efficient` / `token-check`) and smoke-test the patched Ecosystem Mode.
-  3. Work through per-skill audits and Turn-2 fixes in priority order: `ask` (already audited), `efficient` & `token-check`, `git-assist` & `handoff` (against `rules/git-skill-policy.md`, noting `handoff/SKILL.md` still mentions `git status`/`git log`), then `agy-support`, `match-format`, and `one-by-one`.
-- **Files**: `skills/skill-auditor/SKILL.md`, `skills/skill-auditor/references/single-skill.md`, `skills/skill-auditor/references/ecosystem.md`, `docs/skill-auditor.md`, `README.md`, `skills/ask/SKILL.md`, `rules/git-skill-policy.md`
+  1. Sync updated `skill-auditor` to `~/.gemini/config/`: `./sync-sr.sh skill-auditor` (or `.\sync-sr.ps1 skill-auditor` on Windows). *(Optional: run a quick cold re-audit on `skills/skill-auditor/` first to close `audit-reports/skill-auditor_041226-2.md` as `Closed — PASS`.)*
+  2. In a fresh chat, run the **Recommended Prompt** below (or split into Pass 1 Ecosystem-only → Pass 2 Single-Skill deep dives on `agy-support`, `git-assist`, `handoff`, `token-check`, `efficient`).
+  3. Review findings, apply approved Turn-2 fixes per skill, and sync updated skills.
+- **Recommended Prompt** *(fresh chat)*:
+  ```text
+  /skill-auditor Run a cold, read-only Ecosystem audit—including per-skill checks for each target—on the repo source skills under `skills/` apart from `skill-auditor`:
+  - `skills/agy-support/`
+  - `skills/ask/`
+  - `skills/efficient/`
+  - `skills/git-assist/`
+  - `skills/handoff/`
+  - `skills/match-format/`
+  - `skills/one-by-one/`
+  - `skills/token-check/`
+
+  Use `rules/git-skill-policy.md` and the frontmatter of `skills/skill-auditor/SKILL.md` as read-only reference context (do not audit `skill-auditor` itself, and do not read `audit-reports/`, `skill-sketch.md`, or `~/.gemini/config/`).
+
+  Pay extra attention to:
+  - Pairwise trigger collisions and asymmetric negative boundaries (especially around `efficient`, `token-check`, `agy-support`, and `skill-auditor`).
+  - `rules/git-skill-policy.md` compliance on Git-related skills (`git-assist`, `handoff`).
+  - Short-skill protection (do not penalize concise skills like `ask`, `match-format`, or `one-by-one` for being short).
+  - Keep findings strictly evidence-only without inflating style preferences into Majors or Blockers.
+  ```
+- **Files**: `skills/skill-auditor/SKILL.md`, `audit-reports/skill-auditor_041226-2.md`, `rules/git-skill-policy.md`, `skills/*/SKILL.md`
 
 ## Token Check (`token-check`) — Future Enhancements
 - **State**: Core `token-check` skill is implemented and committed (`dc48fdf`, `eb4da33`) with tiered counting, link following, `--all-skills`, `--budget`, and `--full` (Markdown hotspots, BPE density, and encoding comparison); optional future enhancements parked below.
