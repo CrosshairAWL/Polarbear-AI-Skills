@@ -65,6 +65,7 @@ Load on demand instead of duplicating checklists here:
 - **Ordering & empty findings**: List findings flatly in `Blocker -> Major -> Minor` order (no empty tier headings; write `None.` under `### Findings` if zero findings).
 - **Ecosystem & cross-skill collision checks**: Follow the **Trigger Collision Matrix** rule in `references/ecosystem.md` inside `### Findings` (without double-counting in `Verdict`).
 - **Targeted Mode**: Use `Scoped <PASS|REVISE|FAIL> (<focus>)`, scope `### Findings` (and `### Prompt Stress-Test`, if applicable) to the requested focus, and omit `### Prompt Stress-Test` for structural-only checks.
+- **Recommended next move** *(when 1+ findings exist; chat-only)*: End Turn 1 with a 1–3 line triage separating required fixes (`Blocker`/`Major`) from optional high-ROI vs. skippable `Minor`s (or noting *"already `PASS` — ship as-is or apply optional `Minor`s"*), then wait for an explicit Turn-2 apply order.
 
 ### Optional Report Log (Explicit Approval Only)
 
