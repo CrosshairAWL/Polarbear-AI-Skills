@@ -8,12 +8,12 @@ Actionable pass/fail rubric for **Ecosystem Mode** (auditing 2+ skills together)
 - [ ] **Symmetric negative boundaries**: Adjacent skills (e.g., *audit* vs. *rewrite*, *measure* vs. *edit*) both declare explicit exclusions pointing to the right sibling. *(One-sided/missing: Major)*
 - [ ] **No umbrella dominance**: No broad catch-all skill swallows narrower specialist triggers. *(Fail: Blocker)*
 
-Whenever any collision is found, include a compact **Trigger Collision Matrix** inside `### Findings` (if 3+ skills are audited with zero collisions, add a one-line `Collisions: None detected.` note instead of an empty table):
+Whenever any collision is found, include a compact **Trigger Collision Matrix** inside `### Findings` as a summary table alongside the numbered collision findings, without double-counting in `Verdict` (if 3+ skills are audited with zero collisions, add a one-line `Collisions: None detected.` note instead of an empty table):
 
 ```markdown
-| Skill Pair | Competing Intent | Severity | Boundary Fix |
-| :--- | :--- | :--- | :--- |
-| `skill-a` vs `skill-b` | ... | Blocker / Major | ... |
+| ID | Skill Pair | Competing Intent | Severity | Boundary Fix |
+| :--- | :--- | :--- | :--- | :--- |
+| `Major #1` | `skill-a` vs `skill-b` | ... | Blocker / Major | ... |
 ```
 
 ## 2. Duplicated Context & Single Source of Truth (Stage 3)

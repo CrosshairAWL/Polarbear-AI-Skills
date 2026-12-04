@@ -19,7 +19,7 @@ Actionable pass/fail rubric for **Single-Skill Mode** (and per-skill deep dives 
 
 - [ ] **Lean entrypoint**: `SKILL.md` stays a concise entrypoint focused on workflow and rules (defer exact line targets to `efficient`, if active); heavy rubrics, static tables, long templates, or multi-example blocks live in `references/` or `scripts/` one level deep. *(Fail: Major)*
 - [ ] **No duplicate or textbook bloat**: Body does not duplicate checklists already in `references/` or explain generic basics the model already knows. *(Severe: Major | Light: Minor)*
-- [ ] **Reference & link hygiene**: Every linked `references/` or `scripts/` path exists (for saved skills), and lengthy reference files include a brief top TOC (defer line heuristics to `efficient`, if active). *(Broken path: Major | Missing TOC: Minor)*
+- [ ] **Reference & link hygiene**: Every linked `references/`, `scripts/`, or referenced skill/rule path exists, no orphaned unlinked files sit in `references/` or `scripts/` (for saved skills), and lengthy reference files include a brief top TOC (defer line heuristics to `efficient`, if active). *(Required missing: Blocker | Auxiliary broken: Major | Orphaned file / missing TOC: Minor)*
 
 ## 4. Volatile-Data Grounding & Safety (Stage 3)
 
@@ -37,7 +37,7 @@ Actionable pass/fail rubric for **Single-Skill Mode** (and per-skill deep dives 
 - [ ] **Structure matches scope**: No ceremonial sections, forced `references/` folders, or boilerplate out of proportion to task complexity. *(Fail: Minor)*
 - [ ] **Short-skill protection (auditor check)**: Never penalize a concise single-purpose skill (e.g., 10–30 lines) for being short when triggers are crisp and failure modes are zero.
 
-## 7. Upstream & Policy Alignment *(Conditional)*
+## 7. Upstream & Policy Alignment (Stage 3, Conditional)
 
 Apply only when Stage 1 discovers upstream references or when the target touches Git workflows:
 
