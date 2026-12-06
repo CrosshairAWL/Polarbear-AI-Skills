@@ -73,7 +73,7 @@ Load on demand instead of duplicating checklists or secondary workflows here:
 - **Targeted Mode**: Use `Scoped <PASS|REVISE|FAIL> (<focus>)`, scope `### Findings` (and `### Prompt Stress-Test`, if applicable) to the requested focus, and omit `### Prompt Stress-Test` for structural-only checks.
 - **Recommended next move** *(when 1+ findings exist; chat-only)*: End Turn 1 with a 1–3 line triage separating required fixes (`Blocker`/`Major`) from optional high-ROI vs. skippable `Minor`s (or noting *"already `PASS` — ship as-is or apply optional `Minor`s"*), then wait for an explicit Turn-2 apply order.
 
-### Optional Report Log & Prompt Recommendation
+## Optional Report Log & Prompt Recommendation
 
 - **End of Turn 1** *(if report saving was not already requested)*: Ask in one line whether to save the report log. Never write/update a report, prompt for `.machine`, or create `~/.skill-auditor-report/` without explicit save approval; on explicit approval, load `references/report-and-prompts.md` and follow **Optional Report Log**.
 - **Prompt Recommendation** *(explicit request only)*: When asked to recommend or draft an audit prompt for a target, stay strictly read-only, load `references/report-and-prompts.md`, and follow **Prompt Recommendation** (never create `~/.skill-auditor-report/` or `.machine`, and never ask for a machine ID).

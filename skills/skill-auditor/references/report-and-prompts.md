@@ -25,7 +25,7 @@ On explicit save approval only (after confirming the target folder is writable),
 
 ### 3. Filename
 
-Pattern: `<prefix>_<YYYYMMDD>[_<machine>]-<N>.md` (omit `_<machine>` when `none`/unset; use `undated` if date is unavailable; inspect existing folder filenames and increment `<N>` starting at `1` without overwriting):
+Pattern: `<prefix>_<YYYYMMDD>[_<machine>]-<N>.md` (omit `_<machine>` when `none`/unset; use `undated` if date is unavailable; for new reports, inspect existing folder filenames and increment `<N>` starting at `1` without overwriting—for Turn-2 updates on a report already saved in the current session, update Header `Status` and Sections 2–3 in place):
 
 - *Single-Skill / 1-target Targeted*: `<target-slug>` (lowercase YAML `name`, directory slug, or short draft slug).
 - *Ecosystem / 2–3-target Targeted*: `ecosystem-<sorted-slugs>` joined by `+` (e.g., `ecosystem-skill-a+skill-b`).
