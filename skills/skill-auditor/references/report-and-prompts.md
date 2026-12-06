@@ -1,0 +1,62 @@
+# Report Logging & Prompt Recommendation
+
+On-demand rules loaded **only** on explicit report-save approval or an explicit prompt-recommendation request. Never load this file to write files or read prior reports during a normal Turn-1 read-only audit.
+
+## Optional Report Log (Explicit Approval Only)
+
+Never write or update a report file without explicit user approval; keep target skill files strictly read-only during report-save turns.
+
+### 1. Location & Sandbox Fallback
+
+- **Destination**: Write outside skill directories—default `~/.skill-auditor-report/` (resolved via `$HOME` on Linux/macOS or `%USERPROFILE%` on Windows) or a user-specified writable folder; never inside `skills/` or an installed skills directory.
+- **Check accessibility first**: On explicit save approval, check target folder accessibility before `.machine`:
+  - If creating, listing, or writing to the target folder is blocked (or the folder is ambiguous), fall back immediately without prompting for `.machine`: instruct the user to create `~/.skill-auditor-report/` (e.g., `mkdir -p ~/.skill-auditor-report` on Linux/macOS or `New-Item -ItemType Directory -Path "$env:USERPROFILE\.skill-auditor-report" -Force` on Windows PowerShell) or pick a writable folder, and output copy-paste Markdown in chat instead of writing files.
+  - Otherwise, create the target folder if missing and permitted (never create it on read-only turns).
+
+### 2. Machine ID (Optional, `.machine`)
+
+On explicit save approval only (after confirming the target folder is writable), check `~/.skill-auditor-report/.machine` (one-line lowercase slug `a-z`/`0-9`/`-`, or `none`):
+
+- **Present with valid slug**: Reuse silently as `<machine>` in the filename and header (unless overridden in the save request).
+- **Set to `none`**: Omit `<machine>` without asking (unless overridden in the save request).
+- **Missing, empty, or malformed** *(or `~/.skill-auditor-report/` is blocked while saving to a writable custom folder)*: Ask once in one line for a short lowercase ID (e.g., `pc-linux`, `laptop-wsl`, `laptop-win`) or `none` to omit, unless already given in the save request.
+  - If `~/.skill-auditor-report/` is accessible/permitted, create it if missing, save the choice to `~/.skill-auditor-report/.machine`, and write the report.
+  - If `~/.skill-auditor-report/` is blocked (custom writable folder case), skip `.machine` persistence and use the chosen ID for this report only.
+
+### 3. Filename
+
+Pattern: `<prefix>_<YYYYMMDD>[_<machine>]-<N>.md` (omit `_<machine>` when `none`/unset; use `undated` if date is unavailable; inspect existing folder filenames and increment `<N>` starting at `1` without overwriting):
+
+- *Single-Skill / 1-target Targeted*: `<target-slug>` (lowercase YAML `name`, directory slug, or short draft slug).
+- *Ecosystem / 2–3-target Targeted*: `ecosystem-<sorted-slugs>` joined by `+` (e.g., `ecosystem-skill-a+skill-b`).
+- *Ecosystem / 4+-target Targeted (or full set)*: `ecosystem-<repo-or-dir-slug>` (or `ecosystem-multi` for pasted/standalone sets).
+
+### 4. Header, Prompt Block & 3-Section Body
+
+- **Header**: `# Audit Report — <target> (<YYYYMMDD>[_<machine>]-<N>)` (or `undated[_<machine>]-<N>`) followed by one-line metadata bullets: `Report ID` (filename stem), `Date` (`YYYY-MM-DD`, or `<TBD>` if unavailable), `Machine` *(include only when `<machine>` is set)*, `Target` (distinguishing path/source, or `pasted draft`), `Mode`, `Referenced Context`, `Initial Verdict`, and `Status` (`Open` | `Patched — Pending Cold Re-Audit` | `Closed — PASS` | `Closed — Deferred`).
+- **`### Audit Prompt`** *(immediately below metadata, before `## 1. Audit Result`)*: Fenced `text` code block (use 4 backticks if the prompt contains triple backticks) with the user's Turn-1 audit request (including any resolved scope clarification); replace large pasted drafts/snippets with `[pasted draft/snippet omitted]` and redact secrets per Guardrail #2.
+- **3-section body**:
+  1. `## 1. Audit Result` — exact Turn-1 `### Findings` and `### Prompt Stress-Test` (omit Stress-Test for structural-only Targeted checks; keep secrets redacted per Guardrail #2).
+  2. `## 2. User Fix Decision` — `Approved`, `Skipped / Deferred`, and `User Notes / Constraints` (`Pending` on Turn-1 save; `N/A` if already `PASS` with no fixes).
+  3. `## 3. Fix Result` — `Applied`, `Skipped`, `Remaining Open Findings`, `Modified Files & Diff Summary` (per-file line delta + edited line summaries by finding ID, derived from applied edits without `git` CLI), `Post-Edit Verification`, and `Follow-Up` (`Pending` on Turn-1 save; `N/A` if no edits; after Turn-2 edits, include a copy-paste fenced `text` cold re-audit prompt targeting patched seams and remaining open findings).
+- **Status guard**: Never set `Status` to `Closed — PASS` after Turn-2 edits until a cold re-audit confirms `PASS`.
+
+## Prompt Recommendation (Explicit Request Only)
+
+When the user explicitly asks to recommend or draft an audit prompt for a target, stay strictly read-only, skip Stages 2–4, and never ask for a machine ID or create `~/.skill-auditor-report/` or `.machine` if missing.
+
+### 1. Prior-Report Lookup
+
+- If `~/.skill-auditor-report/` (or a user-specified report folder) is accessible, list filenames once and match `<prefix>_*` using the **Filename** rules above.
+- Pick the chronologically newest match (`<YYYYMMDD>[_<machine>]-<N>`), guarding against non-lexicographic date tokens (`legacy <DDMMYY>` and `undated`) and multiple same-date machine tags:
+  - Inspect headers only for legacy/tied candidates to check `Date`, `Status`, and `Target` (stepping back to the previous match if a same-named skill from another repo collided), then read only the confirmed newest match in full.
+  - If same-date multi-machine reports remain tied (`Date` is day-only `YYYY-MM-DD`), resolve via clearer `Status` progression or file modification time if available; if still ambiguous, ask the user which report to target.
+
+### 2. Follow-Up vs. Baseline Output
+
+- **Follow-up prompt** *(matching report has open/deferred items or pending re-audit)*:
+  - `Patched — Pending Cold Re-Audit`: Output a copy-paste fenced `text` prompt targeting `Remaining Open Findings`, `Modified Files & Diff Summary` (patched seams/regressions), `Follow-Up`, and confirming a clean `PASS`.
+  - `Open` or `Closed — Deferred` *(Section 3 is `Pending`/`N/A`)*: Draw open/deferred items from `## 1. Audit Result` (`### Findings`) and `## 2. User Fix Decision` (`Skipped / Deferred`) to draft a verification prompt confirming fixes and a clean `PASS`.
+- **Baseline prompt** *(no matching report, newest match is already `Closed — PASS`, folder missing, or outside-workspace read blocked)*:
+  - Briefly inspect the target's directory listing and `SKILL.md` structure (or pasted draft) and output a skill-agnostic fenced `text` starter/regression prompt tailored to its current layout (e.g., `references/`/`scripts/`, linked upstream rules/skills, sibling collision scope).
+  - Note briefly if a prior `Closed — PASS` report existed (mentioning unapplied optional `Minor`s only if relevant) or if prior-report lookup was skipped due to blocked access.
