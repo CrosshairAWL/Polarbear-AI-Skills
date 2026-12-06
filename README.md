@@ -1,6 +1,6 @@
 # Polarbear AI Skills
 
-Collection of AI skills, rules, and knowledge MDs for Polarbear's various usage based on Google Antigravity Hub and IDE.
+Collection of AI skills, rules, and knowledge MDs for Polarbear's various usage based on Google Antigravity Hub and IDE. For active WIP and upcoming work, see `HANDOFF.md` (when present).
 
 ## Skills
 
