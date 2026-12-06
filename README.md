@@ -1,6 +1,6 @@
-# AI Skills
+# Polarbear AI Skills
 
-Collection of AI skills, rules, and knowledge MDs for PolarBear's various usage.
+Collection of AI skills, rules, and knowledge MDs for Polarbear's various usage based on Google Antigravity Hub and IDE.
 
 ## Skills
 
