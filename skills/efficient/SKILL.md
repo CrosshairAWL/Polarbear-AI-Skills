@@ -1,9 +1,10 @@
 ---
 name: efficient
 description: >-
-  Write, review, or tighten non-code docs (SKILL.md, README.md, rules, guides)
-  for clarity and minimal token bloat. Use when authoring, auditing, or trimming
-  docs or skills (frontmatter and body); not for source code.
+  Write, rewrite, or tighten non-code docs (SKILL.md, README.md, rules, guides)
+  for clarity and minimal token bloat. Not for source code (match-format),
+  read-only SKILL.md audits (skill-auditor), or pre-flight token counts
+  (token-check).
 ---
 
 # Efficient Writing
@@ -16,7 +17,7 @@ Length is fine when substance requires depth; **bloat is not**. Every line must 
 2. **Structure for fast scanning**: Prefer short headings, numbered steps, tight bullets, and compact tables over narrative paragraphs.
 3. **Be unambiguous**: Use plain phrasing and explicit conditions. Add brief examples only where a rule could be misread.
 4. **Separate core from bulk**: Keep entrypoints (`SKILL.md`, `README.md`) lean; move bulky specs, templates, or references into linked files.
-5. **Match scope when editing**: Keep existing layout and tone for targeted edits; restructure, merge, or drop redundant sections/files when asked to tighten, audit, or rewrite.
+5. **Match scope when editing**: Keep existing layout and tone for targeted edits; restructure, merge, or drop redundant sections/files when asked to tighten or rewrite.
 6. **Final trim pass**: Merge overlapping points and cut redundant words without dropping required detail.
 
 ## `SKILL.md`
