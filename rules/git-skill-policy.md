@@ -6,8 +6,8 @@ description: "Apply whenever creating, editing, reviewing, or running any Git-re
 # Global Policy for Git-Related Skills
 
 ## 1. Environment Constraints
-- `.git` and `.env*` files are hard-blocked by global `deny` rules inside the agent sandbox.
-- All file reads, file writes, and terminal commands require manual user approval.
+- `.git` and configured `.env*` files are hard-blocked by global `deny` rules inside the agent sandbox.
+- All file writes, terminal commands, and non-allowlisted outside-workspace reads require manual user approval (active-workspace reads are auto-allowed—still never probe unmentioned repo files).
 - Never attempt to read `.git/` or execute `git` commands (`git status`, `git diff`, `git log`, `git branch`, `git remote`, `git commit`, `git push`) through agent tools.
 
 ## 2. Rules When Designing or Editing Any Git-Related Skill

@@ -39,9 +39,11 @@ Procedure:
     "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_DISABLED",
     "enableTerminalSandbox": true,
     "globalPermissionGrants": {
-      "allow": [],
+      "allow": [
+        "read_file(~/.gemini/config/skills)",
+        "read_file(~/.gemini/config/rules)"
+      ],
       "ask": [
-        "read_file(*)",
         "write_file(*)",
         "command(*)",
         "read_url(*)",
@@ -52,7 +54,10 @@ Procedure:
         "read_file(.git)",
         "read_file(.env)",
         "read_file(.env.local)",
-        "read_file(.env.production)"
+        "read_file(.env.development)",
+        "read_file(.env.staging)",
+        "read_file(.env.production)",
+        "read_file(.env.test)"
       ]
     },
     "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ASK",
@@ -61,12 +66,16 @@ Procedure:
 }
 ```
 
-> **Deny-rule scope note:** `deny` above blocks `read_file` on `.git` and the three listed literal `.env` filenames (`.env`, `.env.local`, `.env.production`). Antigravity wildcard support for `read_file(.env*)` (and `.git/*` or `write_file` deny entries) is **unverified**—other variants (e.g., `.env.development`, `.env.staging`, `.env.test`) fall back to `ask` (`read_file(*)`). Add extra literal `.env.*` filenames manually to `deny` (or verify glob syntax in your Antigravity build) to uphold `rules/git-skill-policy.md`.
+> **Permission rules & scope notes:**
+> - **Effective policy (`Deny > Ask > Allow`):** Omitting `read_file(*)` from `ask` auto-allows reads inside the active workspace plus explicit `allow` entries while keeping writes, commands, URLs, MCP calls, and unrelated outside-workspace reads (such as `~/.gemini/config/config.json`) behind `Ask` (`nonWorkspaceFileAccessPolicy`). Never allow `~/.gemini/config` broadly.
+> - **OS path syntax:** `~/` expansion in `allow` is **verified on Fedora / Linux**; Windows 11 `~/` expansion is **unverified**. If `~/` does not expand on Windows 11, fall back to normalized paths with the drive letter stripped and forward slashes (e.g., `read_file(/Users/<user>/.gemini/config/skills)` and `read_file(/Users/<user>/.gemini/config/rules)`).
+> - **Optional `allow` entry:** If using `skill-auditor` report logging or prompt recommendations, you may also add `"read_file(~/.skill-auditor-report)"` (writes stay behind `write_file(*)` in `ask`; cold-audit isolation then relies on skill instructions rather than a read prompt).
+> - **Deny-rule scope:** `deny` blocks `read_file` on `.git` and the six listed literal `.env` filenames. Wildcard support for `read_file(.env*)` (and `.git/*` or `write_file` deny entries) is **unverified**—with `read_file(*)` removed from `ask`, any unlisted `.env.*` file inside the active workspace is auto-allowed unless added explicitly to global `deny` or project-level `deny` grants (also use project-level `deny` grants for nested `.env` or `secrets/` paths) to uphold `rules/git-skill-policy.md`.
 
 3. Validate JSON syntax before relaunching:
    - **Bash:** `python3 -m json.tool ~/.gemini/config/config.json > /dev/null`
    - **PowerShell:** `Get-Content "$env:USERPROFILE\.gemini\config\config.json" -Raw | ConvertFrom-Json | Out-Null`
-4. Restart Antigravity Hub/IDE and confirm permission prompts and telemetry settings took effect.
+4. Restart Antigravity Hub/IDE and confirm permission behavior (active-workspace and allowlisted reads auto-allowed; unrelated outside-workspace reads prompt `Ask`; `.git` / configured `.env` reads denied) and telemetry settings took effect.
 
 ### 2.3. Canonical Non-Agent Git Rule
 
