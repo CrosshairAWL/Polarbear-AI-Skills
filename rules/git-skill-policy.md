@@ -19,7 +19,7 @@ Every Git-related `SKILL.md` you create or modify must enforce these four patter
    - *Handoff / progress summary:* `git status -s && git log -n 5 --oneline`
    - *Changelog / release notes / PR summary:* `git log <base>..HEAD --oneline` (or `git diff <base>...HEAD --stat`)
 3. **Zero-Git Fallback:** Include a fallback path so if the user skips pasting Git output, the skill still works using only the current conversation and the specific files the user explicitly names—without probing random files (`README`, `.gitignore`, etc.).
-4. **Output-Only Delivery:** The skill must output ready-to-copy text, Markdown, or a suggested `git` command block for the user to run manually in their own terminal. Never instruct the agent to stage, commit, tag, or push changes.
+4. **Output-Only Delivery (with Target-Doc Carve-Out):** The skill must output ready-to-copy text, Markdown, or a suggested `git` command block for the user to run manually in their own terminal—doc-maintenance skills (such as `HANDOFF.md`) may edit their target document only via explicit user or host-tool write approval, with a ready-to-copy Markdown fallback when read-only or unapproved. Never instruct the agent to stage, commit, tag, or push changes.
 
 ## 3. Privacy Hygiene for Git Skills
 - Never ask the user to paste `git remote -v`, `.git/config`, credentials, tokens, or internal server URLs.
