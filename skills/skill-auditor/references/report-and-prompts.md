@@ -1,6 +1,6 @@
 # Report Logging & Prompt Recommendation
 
-On-demand rules loaded **only** on explicit report-save approval or an explicit prompt-recommendation request. Never load this file to write files or read prior reports during a normal Turn-1 read-only audit.
+On-demand rules loaded **only** on explicit report-save approval or an explicit prompt/mode-recommendation request. Never load this file to write files or read prior reports during a normal Turn-1 read-only audit.
 
 ## Optional Report Log (Explicit Approval Only)
 
@@ -43,7 +43,7 @@ Pattern: `<prefix>_<YYYYMMDD>[_<machine>]-<N>.md` (omit `_<machine>` when `none`
 
 ## Prompt Recommendation (Explicit Request Only)
 
-When the user explicitly asks to recommend or draft an audit prompt for a target, stay strictly read-only, skip Stages 2–4, and never ask for a machine ID or create `~/.skill-auditor-report/` or `.machine` if missing.
+When the user explicitly asks to recommend an audit mode/scope or draft an audit prompt for a target, stay strictly read-only, skip Stages 2–4, and never ask for a machine ID or create `~/.skill-auditor-report/` or `.machine` if missing.
 
 ### 1. Prior-Report Lookup
 
@@ -52,11 +52,26 @@ When the user explicitly asks to recommend or draft an audit prompt for a target
   - Inspect headers only for legacy/tied candidates to check `Date`, `Status`, and `Target` (stepping back to the previous match if a same-named skill from another repo collided), then read only the confirmed newest match in full.
   - If same-date multi-machine reports remain tied (`Date` is day-only `YYYY-MM-DD`), resolve via clearer `Status` progression or file modification time if available; if still ambiguous, ask the user which report to target.
 
-### 2. Follow-Up vs. Baseline Output
+### 2. Mode & Scope Triage
+
+Inspect the target's directory listing and `SKILL.md` (or pasted draft), plus sibling `SKILL.md` frontmatters (or active skill catalog) and referenced upstream rules for saved workspace skills (never `.git/`, `.env*`, or unrelated repo files), to detect overlapping triggers, explicit cross-references, shared rules, or co-active wrappers. For standalone drafts with no visible siblings, note sibling/Ecosystem scope as unverified.
+
+Recommend the lightest sufficient mode (never hardcode repo-specific groups or auto-expand an explicit audit scope without stating why):
+
+- **Targeted**: User requested one narrow check (e.g., triggers, bloat, or cross-skill collisions only).
+- **Single-Skill**: 1 target with internal/body-only changes, a new or existing orthogonal skill with no sibling overlap, or a cold re-audit of a Single-Skill patch that did not alter triggers, handoffs, co-active defaults, or shared rules.
+- **Ecosystem (`<targets>` [+ named overlapping siblings/rules])**: 2+ targets given, or a 1-target edit affecting triggers/`description`, negative boundaries, handoffs, co-active precedence, or a shared upstream rule touching named siblings.
+- **2-step (`Single-Skill` → `Ecosystem` with named siblings)**: A brand-new skill (or major rewrite of both body and boundaries) that overlaps existing siblings—audit solo first for standalone defects, then run Ecosystem with the named neighbors to verify symmetric boundaries and co-active precedence.
+- **Unspecified change type** *(1 saved target with overlapping siblings)*: Default the primary prompt to **Single-Skill** (noting sibling collision scope), and add a 1-line callout naming the overlapping sibling(s)/rule(s) to bundle into an **Ecosystem** (or **2-step**) audit if newly added or if triggers, handoffs, or shared rules changed.
+
+### 3. Follow-Up vs. Baseline Output
+
+State the **Recommended Mode** (and any named sibling(s)/upstream rule(s) with a 1-line reason), then output matching copy-paste fenced `text` prompt(s):
 
 - **Follow-up prompt** *(matching report has open/deferred items or pending re-audit)*:
-  - `Patched — Pending Cold Re-Audit`: Output a copy-paste fenced `text` prompt targeting `Remaining Open Findings`, `Modified Files & Diff Summary` (patched seams/regressions), `Follow-Up`, and confirming a clean `PASS`.
+  - `Patched — Pending Cold Re-Audit`: Output a fenced `text` prompt targeting `Remaining Open Findings`, `Modified Files & Diff Summary` (patched seams/regressions), `Follow-Up`, and confirming a clean `PASS`.
   - `Open` or `Closed — Deferred` *(Section 3 is `Pending`/`N/A`)*: Draw open/deferred items from `## 1. Audit Result` (`### Findings`) and `## 2. User Fix Decision` (`Skipped / Deferred`) to draft a verification prompt confirming fixes and a clean `PASS`.
+  - If `Modified Files & Diff Summary` or user context indicates trigger, boundary, handoff, or shared-rule changes affecting overlapping siblings, also include (or note) a follow-up **Ecosystem** prompt with those named siblings.
 - **Baseline prompt** *(no matching report, newest match is already `Closed — PASS`, folder missing, or outside-workspace read blocked)*:
-  - Briefly inspect the target's directory listing and `SKILL.md` structure (or pasted draft) and output a skill-agnostic fenced `text` starter/regression prompt tailored to its current layout (e.g., `references/`/`scripts/`, linked upstream rules/skills, sibling collision scope).
+  - Output a skill-agnostic fenced `text` starter/regression prompt tailored to the recommended mode, target layout (`references/`/`scripts/`), linked upstream rules/skills, and named sibling scope (outputting both Step 1 and Step 2 prompts when **2-step** is recommended).
   - Note briefly if a prior `Closed — PASS` report existed (mentioning unapplied optional `Minor`s only if relevant) or if prior-report lookup was skipped due to blocked access.
