@@ -300,6 +300,22 @@ def is_ignored_part(path: Path, stop_at: Path) -> bool:
     return False
 
 
+def is_restricted_path(path: Path) -> bool:
+    def has_restricted_part(candidate: Path) -> bool:
+        for part in candidate.parts:
+            low = part.lower()
+            if low == ".git" or low.startswith(".env"):
+                return True
+        return False
+
+    if has_restricted_part(path):
+        return True
+    try:
+        return has_restricted_part(path.resolve())
+    except OSError:
+        return False
+
+
 def is_skill_script(file_path: Path, skill_root: Path) -> bool:
     try:
         rel = file_path.relative_to(skill_root)
@@ -354,6 +370,7 @@ def analyze_paths(
     linked_docs: list[FileEntry] = []
     skipped_binary: list[str] = []
     missing_paths: list[str] = []
+    restricted_paths: list[str] = []
     missing_links: list[str] = []
     dedup_count = 0
     link_queue: list[tuple[Path, str]] = []
@@ -362,6 +379,9 @@ def analyze_paths(
     if all_skills:
         roots = [Path(p) for p in (raw_paths or ["."])]
         for root in roots:
+            if is_restricted_path(root):
+                restricted_paths.append(str(root))
+                continue
             if not root.exists():
                 missing_paths.append(str(root))
                 continue
@@ -379,7 +399,11 @@ def analyze_paths(
 
     def process_skill_dir(skill_dir: Path) -> None:
         nonlocal dedup_count
-        skill_md = (skill_dir / "SKILL.md").resolve()
+        skill_md_raw = skill_dir / "SKILL.md"
+        if is_restricted_path(skill_md_raw):
+            restricted_paths.append(display_path(skill_md_raw, cwd))
+            return
+        skill_md = skill_md_raw.resolve()
         if skill_md in seen_files:
             dedup_count += 1
             return
@@ -415,6 +439,9 @@ def analyze_paths(
 
         for child in sorted(skill_dir.rglob("*")):
             if not child.is_file() or is_ignored_part(child, skill_dir):
+                continue
+            if is_restricted_path(child):
+                restricted_paths.append(display_path(child, cwd))
                 continue
             resolved = child.resolve()
             if resolved == skill_md:
@@ -469,6 +496,10 @@ def analyze_paths(
 
     def process_plain_file(file_path: Path, category: str, note: str = "") -> None:
         nonlocal dedup_count
+        if is_restricted_path(file_path):
+            label = f"{file_path} ({note})" if note else str(file_path)
+            restricted_paths.append(label)
+            return
         resolved = file_path.resolve()
         if resolved in seen_files:
             dedup_count += 1
@@ -506,6 +537,9 @@ def analyze_paths(
                 link_queue.append((link, display_path(resolved, cwd)))
 
     for target in target_paths:
+        if is_restricted_path(target):
+            restricted_paths.append(str(target))
+            continue
         if not target.exists():
             missing_paths.append(str(target))
             continue
@@ -526,6 +560,9 @@ def analyze_paths(
     # Follow linked markdown files (BFS)
     while link_queue:
         candidate, source = link_queue.pop(0)
+        if is_restricted_path(candidate):
+            restricted_paths.append(f"{candidate} (from {source})")
+            continue
         if not candidate.exists():
             missing_links.append(f"{candidate} (from {source})")
             continue
@@ -685,6 +722,13 @@ def analyze_paths(
             message=f"{len(missing_paths)} target path(s) not found: {', '.join(missing_paths)}",
         ))
 
+    if restricted_paths:
+        warnings.append(WarningItem(
+            code="RESTRICTED_PATH",
+            severity="high",
+            message=f"{len(restricted_paths)} restricted path(s) rejected (.git/.env*): {', '.join(restricted_paths)}",
+        ))
+
     budget_exceeded = False
     if budget is not None and raw_total > budget:
         budget_exceeded = True
@@ -734,6 +778,7 @@ def analyze_paths(
         "compare_note": compare_note,
         "skipped_binary": skipped_binary,
         "missing_paths": missing_paths,
+        "restricted_paths": restricted_paths,
         "missing_links": missing_links,
         "deduplicated_count": dedup_count,
         "totals": {
@@ -886,6 +931,8 @@ def render_text(result: dict) -> str:
 
     if result["skipped_binary"]:
         lines.append(f"Skipped non-text ({len(result['skipped_binary'])}): {', '.join(result['skipped_binary'][:5])}")
+    if result["restricted_paths"]:
+        lines.append(f"Rejected restricted ({len(result['restricted_paths'])}): {', '.join(result['restricted_paths'][:5])}")
     if result["missing_links"]:
         lines.append(f"Broken links ({len(result['missing_links'])}): {', '.join(result['missing_links'][:5])}")
     if result["deduplicated_count"]:
@@ -940,7 +987,7 @@ def main() -> int:
     else:
         print(render_text(result))
 
-    if result["missing_paths"]:
+    if result["missing_paths"] or result["restricted_paths"]:
         return 1
     if result["budget_exceeded"]:
         return 2
