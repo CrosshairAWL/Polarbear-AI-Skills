@@ -1,6 +1,6 @@
 # Report Logging & Prompt Recommendation
 
-On-demand rules loaded **only** on explicit report-save approval or an explicit prompt/mode-recommendation request. Never load this file to write files or read prior reports during a normal Turn-1 read-only audit.
+On-demand rules loaded **only** on explicit report-save approval or an explicit prompt/mode-recommendation request. Never load this file before completing Stages 1–4 of a Turn-1 audit (even when report saving is approved upfront), and never read prior report contents outside explicit **Prompt Recommendation** (for new report saves, list folder filenames only to compute `<N>`).
 
 ## Optional Report Log (Explicit Approval Only)
 
@@ -29,7 +29,7 @@ Pattern: `<prefix>_<YYYYMMDD>[_<machine>]-<N>.md` (omit `_<machine>` when `none`
 
 - *Single-Skill / 1-target Targeted*: `<target-slug>` (lowercase YAML `name`, directory slug, or short draft slug).
 - *Ecosystem / 2–3-target Targeted*: `ecosystem-<sorted-slugs>` joined by `+` (e.g., `ecosystem-skill-a+skill-b`).
-- *Ecosystem / 4+-target Targeted (or full set)*: `ecosystem-<repo-or-dir-slug>` (or `ecosystem-multi` for pasted/standalone sets).
+- *Ecosystem / 4+-target Targeted (or full set)*: `ecosystem-<repo-slug>` (falling back to `<dir-slug>` outside a named repo, or `ecosystem-multi` for pasted/standalone sets).
 
 ### 4. Header, Prompt Block & 3-Section Body
 
@@ -38,7 +38,7 @@ Pattern: `<prefix>_<YYYYMMDD>[_<machine>]-<N>.md` (omit `_<machine>` when `none`
 - **3-section body**:
   1. `## 1. Audit Result` — exact Turn-1 `### Findings` and `### Prompt Stress-Test` (omit Stress-Test for structural-only Targeted checks; keep secrets redacted per Guardrail #2).
   2. `## 2. User Fix Decision` — `Approved`, `Skipped / Deferred`, and `User Notes / Constraints` (`Pending` on Turn-1 save; `N/A` if already `PASS` with no fixes).
-  3. `## 3. Fix Result` — `Applied`, `Skipped`, `Remaining Open Findings`, `Modified Files & Diff Summary` (per-file line delta + edited line summaries by finding ID, derived from applied edits without `git` CLI), `Post-Edit Verification`, and `Follow-Up` (`Pending` on Turn-1 save; `N/A` if no edits; after Turn-2 edits, include a copy-paste fenced `text` cold re-audit prompt targeting patched seams and remaining open findings).
+  3. `## 3. Fix Result` — `Applied`, `Skipped`, `Remaining Open Findings`, `Modified Files & Diff Summary` (per-file line delta + edited line summaries by finding ID, derived from applied edits without `git` CLI), `Post-Edit Verification`, and `Follow-Up` (`Pending` on Turn-1 save; `N/A` if no edits; after Turn-2 edits, include a copy-paste fenced `text` cold re-audit prompt targeting patched seams and remaining open findings, plus a follow-up Ecosystem prompt or 1-line note if edits modified triggers/`description`, negative boundaries, handoffs, co-active defaults, or shared-rule handling affecting named siblings).
 - **Status guard**: Never set `Status` to `Closed — PASS` after Turn-2 edits until a cold re-audit confirms `PASS`.
 
 ## Prompt Recommendation (Explicit Request Only)
@@ -49,29 +49,29 @@ When the user explicitly asks to recommend an audit mode/scope or draft an audit
 
 - If `~/.skill-auditor-report/` (or a user-specified report folder) is accessible, list filenames once and match `<prefix>_*` using the **Filename** rules above.
 - Pick the chronologically newest match (`<YYYYMMDD>[_<machine>]-<N>`), guarding against non-lexicographic date tokens (`legacy <DDMMYY>` and `undated`) and multiple same-date machine tags:
-  - Inspect headers only for legacy/tied candidates to check `Date`, `Status`, and `Target` (stepping back to the previous match if a same-named skill from another repo collided), then read only the confirmed newest match in full.
+  - Inspect headers first (for legacy/tied candidates and the newest match) to verify `Date`, `Status`, `Target`, and `Mode`—stepping back to the previous match if a same-named skill from another repo collided, or if a `Targeted` `Closed — PASS` report masks an immediately preceding unresolved full-mode report during a full/general recommendation—then read only the confirmed match in full.
   - If same-date multi-machine reports remain tied (`Date` is day-only `YYYY-MM-DD`), resolve via clearer `Status` progression or file modification time if available; if still ambiguous, ask the user which report to target.
 
 ### 2. Mode & Scope Triage
 
-Inspect the target's directory listing and `SKILL.md` (or pasted draft), plus sibling `SKILL.md` frontmatters (or active skill catalog) and referenced upstream rules for saved workspace skills (never `.git/`, `.env*`, or unrelated repo files), to detect overlapping triggers, explicit cross-references, shared rules, or co-active wrappers. For standalone drafts with no visible siblings, note sibling/Ecosystem scope as unverified.
+Inspect the target's directory listing and `SKILL.md` (or pasted draft), plus sibling `SKILL.md` frontmatters (or active skill catalog), referenced upstream skills/rules, and any applicable active domain rule for saved workspace skills (never `.git/`, `.env*`, credential/key files, or unrelated repo files), to detect overlapping triggers, explicit cross-references, shared rules, or co-active wrappers. When a shared upstream rule is in scope, run a targeted read-only search across sibling `SKILL.md` files for that rule name/slug (without loading full sibling bodies) to catch body-level dependents—or note body-level rule dependents as unverified if only the active catalog is visible. For standalone drafts with no visible siblings, note sibling/Ecosystem scope as unverified.
 
 Recommend the lightest sufficient mode (never hardcode repo-specific groups or auto-expand an explicit audit scope without stating why):
 
 - **Targeted**: User requested one narrow check (e.g., triggers, bloat, or cross-skill collisions only).
 - **Single-Skill**: 1 target with internal/body-only changes, a new or existing orthogonal skill with no sibling overlap, or a cold re-audit of a Single-Skill patch that did not alter triggers, handoffs, co-active defaults, or shared rules.
-- **Ecosystem (`<targets>` [+ named overlapping siblings/rules])**: 2+ targets given, or a 1-target edit affecting triggers/`description`, negative boundaries, handoffs, co-active precedence, or a shared upstream rule touching named siblings.
-- **2-step (`Single-Skill` → `Ecosystem` with named siblings)**: A brand-new skill (or major rewrite of both body and boundaries) that overlaps existing siblings—audit solo first for standalone defects, then run Ecosystem with the named neighbors to verify symmetric boundaries and co-active precedence.
+- **Ecosystem (`<targets>` [+ named overlapping siblings/rules])**: 2+ targets given, or a 1-target edit limited to triggers/`description`, negative boundaries, handoffs, co-active precedence, or a shared upstream rule—when it touches named overlapping siblings.
+- **2-step (`Single-Skill` → `Ecosystem` with named siblings)**: A brand-new skill, a 1-target edit affecting both body logic and cross-skill boundaries, or a Single-Skill `Patched — Pending Cold Re-Audit` whose patch altered triggers, boundaries, handoffs, co-active defaults, or shared rules affecting named siblings—audit (or cold re-audit) solo first for standalone defects/patched seams, then run Ecosystem with the named neighbors to verify symmetric boundaries and co-active precedence.
 - **Unspecified change type** *(1 saved target with overlapping siblings)*: Default the primary prompt to **Single-Skill** (noting sibling collision scope), and add a 1-line callout naming the overlapping sibling(s)/rule(s) to bundle into an **Ecosystem** (or **2-step**) audit if newly added or if triggers, handoffs, or shared rules changed.
 
 ### 3. Follow-Up vs. Baseline Output
 
-State the **Recommended Mode** (and any named sibling(s)/upstream rule(s) with a 1-line reason), then output matching copy-paste fenced `text` prompt(s):
+State the **Recommended Mode** (and any named sibling(s)/upstream rule(s) with a 1-line reason), then output matching copy-paste fenced `text` prompt(s); whenever a prior report was read in full (especially for `Patched — Pending Cold Re-Audit`), add a 1-line reminder to run the prompt(s) in a fresh chat session to preserve Guardrail #3 cold-context isolation:
 
 - **Follow-up prompt** *(matching report has open/deferred items or pending re-audit)*:
   - `Patched — Pending Cold Re-Audit`: Output a fenced `text` prompt targeting `Remaining Open Findings`, `Modified Files & Diff Summary` (patched seams/regressions), `Follow-Up`, and confirming a clean `PASS`.
   - `Open` or `Closed — Deferred` *(Section 3 is `Pending`/`N/A`)*: Draw open/deferred items from `## 1. Audit Result` (`### Findings`) and `## 2. User Fix Decision` (`Skipped / Deferred`) to draft a verification prompt confirming fixes and a clean `PASS`.
-  - If `Modified Files & Diff Summary` or user context indicates trigger, boundary, handoff, or shared-rule changes affecting overlapping siblings, also include (or note) a follow-up **Ecosystem** prompt with those named siblings.
+  - When **2-step** applies (or `Modified Files & Diff Summary` / open findings / user context indicate trigger, boundary, handoff, co-active default, or shared-rule changes affecting named overlapping siblings), also output the paired Step 2 **Ecosystem** prompt with those named siblings.
 - **Baseline prompt** *(no matching report, newest match is already `Closed — PASS`, folder missing, or outside-workspace read blocked)*:
   - Output a skill-agnostic fenced `text` starter/regression prompt tailored to the recommended mode, target layout (`references/`/`scripts/`), linked upstream rules/skills, and named sibling scope (outputting both Step 1 and Step 2 prompts when **2-step** is recommended).
   - Note briefly if a prior `Closed — PASS` report existed (mentioning unapplied optional `Minor`s only if relevant) or if prior-report lookup was skipped due to blocked access.
