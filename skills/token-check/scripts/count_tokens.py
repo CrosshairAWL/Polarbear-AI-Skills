@@ -882,13 +882,13 @@ def render_text(result: dict) -> str:
             lines.append(f"  Subtotal (extra docs)                    {fmt_int(result['totals']['extra_docs_tokens']):>8} tokens")
             lines.append("")
 
-        if result["linked_docs"]:
-            lines.append("Followed Markdown Links:")
-            for doc in result["linked_docs"]:
-                d_tag = fmt_density(doc["chars_per_token"]) if show_density else ""
-                lines.append(f"  {doc['path']:<40} {fmt_int(doc['tokens']):>8} tokens{d_tag} ({doc['note']})")
-            lines.append(f"  Subtotal (linked docs)                   {fmt_int(result['totals']['linked_docs_tokens']):>8} tokens")
-            lines.append("")
+    if result["linked_docs"]:
+        lines.append("Followed Markdown Links:")
+        for doc in result["linked_docs"]:
+            d_tag = fmt_density(doc["chars_per_token"]) if show_density else ""
+            lines.append(f"  {doc['path']:<40} {fmt_int(doc['tokens']):>8} tokens{d_tag} ({doc['note']})")
+        lines.append(f"  Subtotal (linked docs)                   {fmt_int(result['totals']['linked_docs_tokens']):>8} tokens")
+        lines.append("")
 
     if result["section_hotspots"]:
         lines.append("Markdown Section Hotspots (top 3 per doc):")
