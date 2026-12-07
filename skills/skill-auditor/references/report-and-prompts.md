@@ -4,28 +4,28 @@ On-demand rules loaded **only** on explicit report-save approval or an explicit 
 
 ## Optional Report Log (Explicit Approval Only)
 
-Never write or update a report file without explicit user approval; keep target skill files strictly read-only during report-save turns.
+Never write or update a report file without explicit user approval; unless paired with an explicit Turn-2 apply order, keep target skill files strictly read-only during report-save-only turns and Turn-1 upfront saves.
 
 ### 1. Location & Sandbox Fallback
 
 - **Destination**: Write outside skill directories—default `~/.skill-auditor-report/` (resolved via `$HOME` on Linux/macOS or `%USERPROFILE%` on Windows) or a user-specified writable folder; never inside `skills/` or an installed skills directory.
 - **Check accessibility first**: On explicit save approval, check target folder accessibility before writing:
-  - If creating, listing, or writing to the target folder is blocked (or the folder is ambiguous), fall back immediately: instruct the user to create `~/.skill-auditor-report/` (e.g., `mkdir -p ~/.skill-auditor-report` on Linux/macOS or `New-Item -ItemType Directory -Path "$env:USERPROFILE\.skill-auditor-report" -Force` on Windows PowerShell) or pick a writable folder, and output copy-paste Markdown in chat instead of writing files.
+  - If creating, listing, or writing to the target folder is blocked (or the folder is ambiguous), fall back immediately: instruct the user to create the target folder (default `~/.skill-auditor-report/`, e.g., `mkdir -p ~/.skill-auditor-report` on Linux/macOS or `New-Item -ItemType Directory -Path "$env:USERPROFILE\.skill-auditor-report" -Force` on Windows PowerShell) or pick a writable folder, and output copy-paste Markdown in chat instead of writing files (when listing is blocked, use the base filename—`.md`, `-01`, or `undated-01`—and add a 1-line warning that collision checks were skipped).
   - Otherwise, create the target folder if missing and permitted (never create it on read-only turns).
 
 ### 2. Filename
 
-Pattern: `<prefix>_<YYYYMMDD>T<HHMM>Z.md` using the report's UTC creation time (converted from session time + timezone offset or host clock when available; no colons for cross-OS safety):
+Pattern: `<prefix>_<YYYYMMDD>T<HHMM>Z.md` using the report's UTC creation time (prefer session time + numeric timezone offset; use an exposed/permitted host UTC clock only if absent—never run unapproved shell clock calls or guess ambiguous timezone abbreviations like `CST`/`IST`, which require the date-only fallback below; no colons for cross-OS safety):
 
-- **Same-minute collision**: Inspect existing folder filenames before writing; if the target filename already exists, append `_<NN>` starting at `_02` (`<prefix>_<YYYYMMDD>T<HHMM>Z_02.md`) so it sorts strictly after `.md` (`_` > `.` in ASCII) without overwriting.
-- **Missing clock/timezone fallback**: If UTC time cannot be determined accurately (date-only harness or unknown timezone offset), use `<prefix>_<YYYYMMDD>-<NN>.md` (zero-padded starting at `01`, inspecting existing filenames without overwriting); if date is also unavailable, use `<prefix>_undated-<NN>.md`.
+- **Same-minute collision**: Inspect all existing `<prefix>_<YYYYMMDD>T<HHMM>Z*.md` filenames before writing; if none exist, write `.md`, otherwise append zero-padded `_<NN>` using `max(existing <NN>, 1) + 1` (treating bare `Z.md` as `1`, e.g., `_02`, `_03`) so it avoids overwriting, never backfills gaps, and sorts after `.md` in ASCII (`_` > `.`).
+- **Missing clock/timezone fallback**: If UTC time cannot be determined accurately (date-only harness or unknown/ambiguous timezone offset), inspect matching filenames and use `<prefix>_<YYYYMMDD>-<NN>.md` with zero-padded `max(existing <NN>, 0) + 1` (starting at `01`, never backfilling deleted gaps); if date is also unavailable, use `<prefix>_undated-<NN>.md` with the same `max(existing <NN>, 0) + 1` rule.
 - **Turn-2 in-place update**: Keep the original creation filename fixed when updating Header `Status` and Sections 2–3 on a report already saved in the current session.
 
 Prefix rules:
 
 - *Single-Skill / 1-target Targeted*: `<target-slug>` (lowercase YAML `name`, directory slug, or short draft slug).
 - *2–3-target Ecosystem or Targeted (partial set)*: `ecosystem-<sorted-slugs>` joined by `+` (e.g., `ecosystem-skill-a+skill-b`).
-- *4+-target Ecosystem or Targeted, or any full-set (2+ skills) audit*: `ecosystem-<repo-slug>` takes precedence over `ecosystem-<sorted-slugs>` (falling back to `<dir-slug>` outside a named repo, or `ecosystem-multi` for pasted/standalone sets).
+- *4+-target Ecosystem or Targeted, or any full-set (2+ skills) audit*: `ecosystem-<repo-slug>` takes precedence over `ecosystem-<sorted-slugs>` (use lowercase hyphenated `<repo-slug>`, or `<dir-slug>` outside a named repo, falling back to `ecosystem-multi` for pasted/standalone sets).
 
 ### 3. Header, Prompt Block & 3-Section Body
 
@@ -43,10 +43,11 @@ When the user explicitly asks to recommend an audit mode/scope or draft an audit
 
 ### 1. Prior-Report Lookup
 
-- If `~/.skill-auditor-report/` (or a user-specified report folder) is accessible, list filenames once and match `<prefix>_*` using the **Filename** rules above (for a 2–3-skill full set, match `ecosystem-<repo-slug>_*` first and fall back to `ecosystem-<sorted-slugs>_*` if none exists).
-- Pick the chronologically newest match (`<YYYYMMDD>T<HHMM>Z[_<NN>]`, or fallback `<YYYYMMDD>-<NN>`), guarding against non-lexicographic tokens (`undated-*`, legacy `<DDMMYY>`, or unmigrated `_<machine>-<N>` filenames):
-  - Inspect headers first (for legacy/tied candidates and the newest match) to verify `Date`, `Status`, `Target`, and `Mode`—stepping back through earlier matches whenever `Target` belongs to another repo or a different skill subset under a shared `ecosystem-<repo-slug>` prefix, or when one or more `Targeted` `Closed — PASS` reports mask an earlier unresolved full-mode report during a full/general recommendation—then read only the confirmed match in full.
-  - If legacy/fallback reports remain tied on a day-only `Date` (`YYYY-MM-DD`), resolve via clearer `Status` progression; if still ambiguous, ask the user which report to target (never rely on OS file modification time, which breaks across Git checkouts).
+- If `~/.skill-auditor-report/` (or a user-specified report folder) is accessible, list filenames once and match `<prefix>_*` using the **Filename** rules above (for a 2–3-skill full set, pool both `ecosystem-<repo-slug>_*` and `ecosystem-<sorted-slugs>_*` matches before picking the newest valid `Target`).
+- Rank matching candidates by parsed timestamp/date and numeric suffix—independent of locale-sorted `ls` output (e.g., `en_US.UTF-8`, which sorts `_02.md` before `.md`) and never by OS file modification time (which breaks across Git checkouts):
+  - Parse `<YYYYMMDD>T<HHMM>Z[_<NN>]` by UTC timestamp then numeric suffix (`bare Z` = `01` < `_02` < `_03`), `<YYYYMMDD>-<NN>` by parsed date then numeric `<NN>`, `undated-<NN>` by numeric `<NN>`, and legacy `<DDMMYY>[_<machine>-<N>]` by parsed date (then numeric `<N>` within the same machine)—guarding against non-lexicographic `undated-*`, legacy `<DDMMYY>`, `_<machine>-<N>`, and same-day `-<NN>` vs. `T<HHMM>Z` tokens.
+  - Inspect headers first (for the newest candidate, legacy/ambiguous candidates, and any step-back matches) to verify `Date`, `Status`, `Target`, and `Mode`—stepping back through earlier matches whenever `Target` belongs to another repo or a different skill subset under a shared `ecosystem-<repo-slug>` prefix, or during a full/general recommendation whenever `Targeted` report(s) sit ahead of an earlier unresolved full-mode report (step past `Targeted` `Closed — PASS` reports; if a newer unresolved `Targeted` report coexists with an earlier unresolved full-mode report, read and surface both)—then read only the confirmed match(es) in full.
+  - When top valid-`Target` candidates remain chronologically ambiguous—cross-format same-day pairs (UTC timestamp vs. day-only fallback/legacy on the same `YYYY-MM-DD`), cross-machine same-day legacy reports, or any valid-`Target` `undated-*` (`Date: <TBD>`) alongside dated reports—inspect headers and ask the user which report to target (listing `Report ID`, `Date`, `Mode`, and `Status`) rather than guessing from `Status`.
 
 ### 2. Mode & Scope Triage
 
