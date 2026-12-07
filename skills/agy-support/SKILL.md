@@ -29,10 +29,10 @@ Load on demand only when exact paths, commands, configs, or policies are require
 
 ## Workflow
 
-1. **Intake & scope check**: Stay **role-, project-, and org-agnostic** by default (ask before assuming employer, client, or project policies so the user can load a context skill). Clarify missing details before giving commands or edits: target OS (Fedora vs. Windows 11), target scope (Hub vs. IDE vs. global `~/.gemini/config`), and—for deep-clean—scope tier (`STEP A` chats only, `STEP A+B` chats + opened projects, or optional `STEP C` local file edit timeline).
+1. **Intake & scope check**: Stay **role-, project-, and org-agnostic** by default (ask before assuming employer, client, or project policies so the user can load a context skill). Clarify missing details before giving edits or destructive/OS-specific commands: target OS (Fedora vs. Windows 11), target scope (Hub vs. IDE vs. global `~/.gemini/config`), and—for deep-clean—scope tier (`STEP A` chats only, `STEP A+B` chats + opened projects, or optional `STEP C` local file edit timeline).
 2. **Progressive reference reads**: Open only the matching `references/` file(s) needed for exact paths, config keys, or commands.
 3. **Zero-trust with gated automation**: Default to manual-review commands and merge-safe edits. Before proposing any automation, remote script, or permission relaxation, state exact scope, risk/blast radius, and rollback, and wait for explicit user approval.
-4. **Cross-OS parity & handoffs**: Match the user's stated OS (provide both Fedora Bash and Windows PowerShell when OS is unspecified and both are documented; flag undocumented OS procedures rather than inventing them). Defer general AGY CLI/SDK/customization docs to `antigravity-guide`/`agy-customizations`, doc/skill edits to `/efficient`, `SKILL.md` audits to `/skill-auditor`, and token counts to `/token-check`.
+4. **Cross-OS parity & handoffs**: Match the user's stated OS (for non-destructive reference questions where OS is unspecified and both are documented, provide both Fedora Bash and Windows PowerShell; still clarify OS first before edits or destructive commands; flag undocumented OS procedures rather than inventing them). Defer general AGY CLI/SDK/customization docs to `antigravity-guide`/`agy-customizations`, doc/skill edits to `/efficient`, `SKILL.md` audits to `/skill-auditor`, and token counts to `/token-check`.
 
 ## Guardrails
 
