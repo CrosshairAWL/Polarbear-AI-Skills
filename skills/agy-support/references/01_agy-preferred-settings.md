@@ -1,30 +1,37 @@
-# Antigravity Hub and IDE Preffered Settings
+# Antigravity Hub and IDE Preferred Settings
 
-My personal choice:
+> **Baseline snapshot** (verified against Antigravity v1.107.0; reviewed 2026-12-07). UI menu labels and `config.json` enum names may change across releases—inspect live settings before applying.
 
-## 1. Default Homepage
+## 1. Default Homepage (IDE)
 
-**IDE**: Open Settings > Editor Settings then search:
-1. `window.restoreWindows` -> **none**.
-2. `workbench.startupEditor` -> **welcomePage**.
-3. `window.openFoldersInNewWindow` -> **on**.
-4. `git.terminalAuthentication` -> **untick it**.
+Open **Settings > Editor Settings** and set:
+1. `window.restoreWindows` -> **none**
+2. `workbench.startupEditor` -> **welcomePage**
+3. `window.openFoldersInNewWindow` -> **on**
+4. `git.terminalAuthentication` -> **untick**
 
-## 2. Privacy
-
-Based on location:
+## 2. Privacy & Permissions
 
 ### 2.1. Antigravity Hub
 
-Open Settings, then:
+Open **Settings**, then configure:
 1. General > Permission > This computer -> **Default**
 2. General > Permission > Remote -> **Default**
 3. Account > General > Enable Telemetry -> **off**
 
-### 2.2. Global Config
+### 2.2. Global Config (`config.json`)
 
-1. **`~/.gemini/config/config.json`** - adjust with (ofc backup it first):
-```JSON
+Target paths:
+- **Fedora / Linux:** `~/.gemini/config/config.json`
+- **Windows 11:** `%USERPROFILE%\.gemini\config\config.json`
+
+Procedure:
+1. Back up the existing file first:
+   - **Bash:** `cp ~/.gemini/config/config.json ~/.gemini/config/config.json.bak`
+   - **PowerShell:** `Copy-Item "$env:USERPROFILE\.gemini\config\config.json" "$env:USERPROFILE\.gemini\config\config.json.bak"`
+2. **Merge** only the keys under `userSettings` below into the existing `config.json`—never overwrite the entire file or drop unrelated top-level keys (MCP servers, accounts, etc.):
+
+```json
 {
   "userSettings": {
     "artifactReviewMode": "ARTIFACT_REVIEW_MODE_ALWAYS",
@@ -54,9 +61,20 @@ Open Settings, then:
 }
 ```
 
-2. Install the canonical non-agent Git rule at **`~/.gemini/config/rules/git-skill-policy.md`** (source of truth in repo: `rules/git-skill-policy.md`; do not maintain a duplicate copy here).
+> **Deny-rule scope note:** `deny` above blocks `read_file` on `.git` and the three listed literal `.env` filenames (`.env`, `.env.local`, `.env.production`). Antigravity wildcard support for `read_file(.env*)` (and `.git/*` or `write_file` deny entries) is **unverified**—other variants (e.g., `.env.development`, `.env.staging`, `.env.test`) fall back to `ask` (`read_file(*)`). Add extra literal `.env.*` filenames manually to `deny` (or verify glob syntax in your Antigravity build) to uphold `rules/git-skill-policy.md`.
 
-## 3. Extension and its Settings
+3. Validate JSON syntax before relaunching:
+   - **Bash:** `python3 -m json.tool ~/.gemini/config/config.json > /dev/null`
+   - **PowerShell:** `Get-Content "$env:USERPROFILE\.gemini\config\config.json" -Raw | ConvertFrom-Json | Out-Null`
+4. Restart Antigravity Hub/IDE and confirm permission prompts and telemetry settings took effect.
 
-1. **Project Manager** by Allesandro Fragnani to pin workdir. Settings:
-    - Open in Current Window If Empty -> **never**.
+### 2.3. Canonical Non-Agent Git Rule
+
+Install the canonical non-agent Git rule (source of truth in repo: `rules/git-skill-policy.md`; do not duplicate it here):
+- **Fedora / Linux:** `~/.gemini/config/rules/git-skill-policy.md`
+- **Windows 11:** `%USERPROFILE%\.gemini\config\rules\git-skill-policy.md`
+
+## 3. Extensions
+
+1. **Project Manager** by **Alessandro Fragnani** (to pin workspace directories):
+   - `Open in Current Window If Empty` -> **never**
