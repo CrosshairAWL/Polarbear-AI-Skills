@@ -11,7 +11,7 @@ Collection of AI skills, rules, and knowledge MDs for Polarbear's various usage 
 | [`efficient`](skills/efficient/SKILL.md) | Write, review, or tighten non-code docs (`SKILL.md`, `README.md`, rules, guides) for clarity and minimal bloat. |
 | [`git-assist`](skills/git-assist/SKILL.md) | Guide Git workflows and output copy-pasteable commands, commit messages, and branch names from user-supplied context; never runs Git commands. |
 | [`handoff`](skills/handoff/SKILL.md) | Create, update, or resume a current-state `HANDOFF.md` snapshot for multi-track WIP across sessions or machines. |
-| [`match-format`](skills/match-format/SKILL.md) | Edit or add code/scripts matching the author's inferred formatting, naming, comments, and spacing without reformatting untouched code. |
+| [`match-format`](skills/match-format/SKILL.md) | Edit or add code/scripts matching inferred local style, or apply personal coding, comment, and terminal CLI preferences for new scripts ([Preferences](skills/match-format/references/coding-preferences.md)). |
 | [`one-by-one`](skills/one-by-one/SKILL.md) | Execute or explain multi-step tasks strictly one step per turn, stopping after each for the user's next order. |
 | [`skill-auditor`](skills/skill-auditor/SKILL.md) | Audit `SKILL.md` files or drafts for trigger defects, contradictions, bloat, and cross-skill conflicts ([Guide](docs/skill-auditor.md)). |
 | [`token-check`](skills/token-check/SKILL.md) | Run a pre-flight LLM token count and context-bloat diagnostic for skills, docs, or folders via `tiktoken` (with offline fallback) without loading target files into context. |

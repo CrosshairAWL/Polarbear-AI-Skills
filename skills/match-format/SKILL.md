@@ -1,24 +1,26 @@
 ---
 name: match-format
 description: >-
-  Modify or add code and scripts matching the user's formatting, comment,
-  naming, and spacing style inferred from existing code without imposing
-  external conventions; not for prose/Markdown docs (efficient).
+  Modify or add code and scripts matching inferred local formatting, comment,
+  naming, and spacing style—or apply personal coding, comment, and CLI
+  preferences for new scripts; not for prose/Markdown docs (efficient).
 ---
 
 # Match Format
 
-Infer the author's exact style from existing code and make every edit look like they wrote it.
+Match the author's exact style from existing code—or apply the user's personal coding baseline for new scripts—so every edit blends seamlessly.
 
 **Tool & privacy guard** *(per `git-skill-policy`)*: Never run `git` CLI commands or read `.git/`, `.env*`, or credential/key files (even if sibling or user-named); if pasted output contains secrets, private keys, or real client identifiers, stop and flag the location without echoing raw values before continuing.
 
 ## Steps
 
-1. **Sample existing code first**: Read the target file and 1–3 same-language sibling or user-named reference files/scripts. If the file is new or sparse with no siblings, ask the user to name a reference file or paste a short style sample (or their own `git log -n <N> -p -- <existing-file>` snippet); if none exists or the user skips pasting, proceed with minimal, clean language defaults from chat context without probing unrelated repo files. If styles conflict, prioritize target file > sibling/reference files > user-pasted sample.
-2. **Match observed conventions**:
-   * **Comments**: marker spacing, casing/punctuation, inline vs above-line placement, section dividers, and density.
+1. **Resolve style source**: Read the target file and 1–3 same-language sibling or user-named reference files/scripts. Follow this precedence: **explicit chat override > target file > sibling/reference files > user-pasted sample > [personal coding preferences](references/coding-preferences.md)**.
+   * **When to read [references/coding-preferences.md](references/coding-preferences.md)**: Load it when creating a new file/script with no local style precedent, implementing terminal/CLI script UX (splash header or verbose progress), or explicitly requested. Skip it when existing code already defines all needed conventions.
+   * **Optional repo sample**: If adding to an existing repo with sparse local files and the user wants to match repo style rather than personal defaults, ask them to name a reference file or paste a short `git log -n <N> -p -- <existing-file>` snippet; if they skip, proceed with [references/coding-preferences.md](references/coding-preferences.md) without probing unrelated repo files.
+2. **Match conventions**:
+   * **Comments**: marker spacing, casing/punctuation, inline vs above-line placement, section/phase dividers, and density.
    * **Naming**: casing, abbreviation habits, and prefixes/suffixes for variables, functions, and constants.
    * **Vertical rhythm & layout**: blank-line separation (top-level and inside blocks), indentation, quote style, and line wrapping.
-   * **Idioms**: import grouping, type annotations, error handling, and helper granularity.
-3. **Keep edits minimal**: Write new lines directly in the inferred style. Never reformat untouched code or add boilerplate comments/docstrings the author omits.
-4. **Verify edited lines**: Re-read the edited file (never run `git diff`) and compare edited lines against surrounding code to confirm they blend seamlessly.
+   * **Idioms & CLI UX**: import grouping, type annotations, error handling, helper granularity, and (for terminal scripts) splash/progress rules from [references/coding-preferences.md](references/coding-preferences.md).
+3. **Keep edits minimal**: Write new lines directly in the resolved style. Never reformat untouched code or inject personal comment boilerplate into existing files that omit it, unless requested.
+4. **Verify edited lines**: Re-read the edited file (never run `git diff`). Confirm edited lines blend with surrounding code and review comment clarity and coverage as future human/LLM maintenance guidance, even when the code works as intended.
