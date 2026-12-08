@@ -36,9 +36,9 @@ Default style for new personal code/scripts, terminal CLI UX, or when explicitly
 
 ## Terminal Script UI/UX
 
-Apply only when building terminal/CLI scripts.
+Apply only when building user-facing/interactive terminal scripts without established repo CLI conventions (skip splash banners for non-interactive or pipe-friendly scripts whose stdout is machine-parsed).
 
-* **Splash header**: Always ask the user which mode to use before implementing a new terminal script:
+* **Splash header**: Unless the user already specified a mode in chat, ask which mode to use before implementing a new interactive terminal script:
   1. **None** — no splash header.
   2. **Simple box** — tool/command name and brief purpose:
      ```text
