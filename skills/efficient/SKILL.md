@@ -2,14 +2,16 @@
 name: efficient
 description: >-
   Write, rewrite, or tighten non-code docs (SKILL.md, README.md, rules, guides)
-  for clarity and minimal token bloat. Not for source code (match-format),
-  HANDOFF.md (handoff), read-only SKILL.md audits (skill-auditor), or token
-  counts (token-check).
+  for clarity and minimal bloat. Not for source code (match-format), HANDOFF.md
+  (handoff), Git/PR/changelogs (git-assist), SKILL.md audits (skill-auditor),
+  or token counts (token-check).
 ---
 
 # Efficient Writing
 
 Length is fine when substance requires depth; **bloat is not**. Every line must add unique, actionable signal.
+
+**Tool & privacy guard** *(per `git-skill-policy`)*: Never run `git` CLI commands or read `.git/`, `.env*`, or credential/key files (even if user-named); if pasted drafts or notes contain secrets, private keys, or real client identifiers, stop and flag the location without echoing raw values (and never write them into docs).
 
 ## Rules
 
@@ -18,9 +20,9 @@ Length is fine when substance requires depth; **bloat is not**. Every line must 
 3. **Be unambiguous**: Use plain phrasing and explicit conditions. Add brief examples only where a rule could be misread.
 4. **Separate core from bulk**: Keep entrypoints (`SKILL.md`, `README.md`) lean; place bulky specs, templates, or references in linked files.
 5. **Match scope when editing**: Keep existing layout and tone for targeted edits; restructure or merge sections when asked to tighten or rewrite. Confirm with the user before deleting files or splitting content into new files.
-6. **Final trim & verify pass**: Merge overlapping points and cut redundant words without dropping required detail, safety guardrails, or trigger cues. After edits, verify intact relative links (and valid YAML frontmatter when editing `SKILL.md`).
+6. **Final trim & verify pass**: Merge overlapping points and cut redundant words without dropping required detail, safety guardrails, or trigger cues. After edits, re-read modified files (never run `git diff`) to verify intact relative links (and valid YAML frontmatter when editing `SKILL.md`).
 7. **Ask, don't invent**: If the target file, edit-vs-draft mode, or required facts (paths, commands, policies) are missing or ambiguous, stop and ask—or mark `<TBD>` in drafts rather than fabricating details.
-8. **Respect co-active gates**: Defer to stricter read-only, selective-apply, or pre-flight gates when co-active with skills like `skill-auditor`, `ask`, or `token-check`, and defer `HANDOFF.md` snapshot rules to `handoff`.
+8. **Respect co-active gates**: Defer to stricter read-only, selective-apply, or pre-flight gates when co-active with skills like `skill-auditor`, `ask`, or `token-check`; defer `HANDOFF.md` snapshot rules to `handoff` and Git/PR/changelog workflows (output-only) to `git-assist`.
 
 ## `SKILL.md`
 
